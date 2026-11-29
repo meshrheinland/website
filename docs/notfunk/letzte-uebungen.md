@@ -18,67 +18,69 @@ Am **Wochenende, den 28. und 29. November 2026** fand eine zweitägige Notfunkü
 
 ## Auswertung
 
-### MeshCore am Samstag, 28. November
+**Samstag und Sonntag, jeweils 10:00 – 11:00 Uhr:** **MeshCore**, Kanal: #emergency, Scope: `rheinland` – Übungsverkehr nach [Übungsablauf Option B](#uebungsablauf-option-b)
 
-**10:00 – 11:00 Uhr:** **MeshCore**, Kanal: #emergency, Scope: `rheinland` – Übungsverkehr nach [Übungsablauf Option B](#uebungsablauf-option-b)
-
-Grundlage ist der Mitschnitt der Leitstelle **LST-BN** auf dem Kanal #emergency zwischen **10:00 und 11:00 Uhr**. Anfragen, die vorher oder nachher eingingen, wurden nicht mitgezählt. Betrachtet wurden wie im September die einzelnen Kommunikationsstränge je Station – von der Anfrage über Aufgabe und Lösung bis zur Bestätigung durch die Leitstelle.
+Grundlage ist der Mitschnitt der Leitstelle **LST-BN** auf dem Kanal #emergency an beiden Tagen jeweils zwischen **10:00 und 11:00 Uhr**. Anfragen, die vorher oder nachher eingingen, wurden nicht mitgezählt. Betrachtet wurden wie im September die einzelnen Kommunikationsstränge je Station – von der Anfrage über Aufgabe und Lösung bis zur Bestätigung durch die Leitstelle.
 
 :::note[Sicht der Leitstelle]
 Kanalnachrichten werden in MeshCore ohne Empfangsbestätigung übertragen – was unterwegs verloren geht, taucht im Mitschnitt nicht auf. Ob eine Aufgabe bei einer Station angekommen ist, lässt sich deshalb nur indirekt ablesen: Fragt eine Station erneut nach einer Aufgabe, ohne die bereits verschickte zu lösen, ist diese offensichtlich nicht angekommen. Eine Anfrage, die sich unterwegs mit einer gerade verschickten Aufgabe gekreuzt hat, zählt nicht als Verlust.
 :::
 
-Mit **46 Stationen**, die im Kanal aktiv waren, lag die Beteiligung noch einmal über der Übung im September. 43 Stationen forderten Aufgaben an, **alle 43** erhielten mindestens eine Aufgabe und **35 Stationen** schlossen mindestens einen Nachrichtenwechsel vollständig ab. In der Stunde liefen 326 Nachrichten über den Kanal – im Schnitt etwa alle elf Sekunden eine.
+In den zwei Übungsstunden liefen zusammen **756 Nachrichten** über den Kanal. Am Samstag waren **46 Stationen** im Kanal aktiv – so viele wie bei keiner Übung zuvor. 43 Stationen forderten Aufgaben an, alle 43 erhielten mindestens eine Aufgabe und **35 Stationen** schlossen mindestens einen Nachrichtenwechsel vollständig ab. Am Sonntag waren es 36 aktive Stationen; 33 forderten Aufgaben an, 32 erhielten eine und **23 Stationen** schlossen mindestens einen Nachrichtenwechsel ab.
 
-| Kennzahl | Samstag | zum Vergleich: September |
+Trotz weniger Stationen war am Sonntag deutlich mehr los: 430 Nachrichten in der Stunde, im Schnitt alle acht Sekunden eine (Samstag: 326, alle elf Sekunden). Ein Grund dafür: Eine Station mit sehr kurzem Weg zur Leitstelle holte sich am Sonntag 37 Aufgaben ab – ein Drittel aller verschickten Aufgaben – und schloss 28 Nachrichtenwechsel ab. Auf ihren Strang entfiel knapp ein Drittel aller Nachrichten im Kanal.
+
+| Kennzahl | Samstag | Sonntag | zum Vergleich: September |
+|---|---|---|---|
+| Aufgabenanfragen (`Aufgabe?`) | 88 | 117 | 78 |
+| Verschickte Aufgaben | 82 | 110 | 59 |
+| Lösungen bei der Leitstelle eingegangen | 62 (76&nbsp;%) | 86 (78&nbsp;%) | 40 (68&nbsp;%) |
+| **Vollständige Nachrichtenwechsel** (bis zur Bestätigung) | **60 (73&nbsp;%)** | **84 (76&nbsp;%)** | **39 (66&nbsp;%)** |
+
+Aus Sicht der Leitstelle schlüsseln sich die Anfragen so auf:
+
+| Art der Anfrage | Samstag | Sonntag |
 |---|---|---|
-| Aufgabenanfragen (`Aufgabe?`) | 88 | 78 |
-| Verschickte Aufgaben | 82 | 59 |
-| Lösungen bei der Leitstelle eingegangen | 62 (76&nbsp;%) | 40 (68&nbsp;%) |
-| **Vollständige Nachrichtenwechsel** (bis zur Bestätigung) | **60 (73&nbsp;%)** | **39 (66&nbsp;%)** |
+| Erste Anfrage einer Station | 43 | 33 |
+| Neue Anfrage nach gelöster Aufgabe | 30 | 63 |
+| Erneute Anfrage, weil die verschickte Aufgabe nicht ankam | 11 | 13 |
+| Erneute Anfrage, weil die Leitstelle noch nicht reagiert hatte | 1 | 5 |
+| Erneute Anfrage, obwohl die Aufgabe schon unterwegs war oder später noch gelöst wurde | 3 | 3 |
 
-Aus Sicht der Leitstelle schlüsseln sich die 88 Anfragen so auf:
-
-| Art der Anfrage | Anzahl |
-|---|---|
-| Erste Anfrage einer Station | 43 |
-| Neue Anfrage nach gelöster Aufgabe | 30 |
-| Erneute Anfrage, weil die verschickte Aufgabe nicht ankam | 11 |
-| Erneute Anfrage, weil die Leitstelle noch nicht reagiert hatte | 1 |
-| Erneute Anfrage, die sich unterwegs mit einer Aufgabe gekreuzt hat | 3 |
-
-Im Median dauerte es rund **15 Sekunden** von der Anfrage bis zur Aufgabe (September: 30 Sekunden), rund **1:50 Minuten** bis die Lösung bei der Leitstelle eintraf und rund **20 Sekunden** bis zur Bestätigung.
+Im Median dauerte es an beiden Tagen rund **15 Sekunden** von der Anfrage bis zur Aufgabe (September: 30 Sekunden) und knapp **20 Sekunden** von der Lösung bis zur Bestätigung. Bis die Lösung bei der Leitstelle eintraf, vergingen am Samstag im Median rund 1:50 Minuten, am Sonntag nur rund eine Minute – auch weil viele Nachrichtenwechsel am Sonntag über nur einen oder zwei Hops liefen.
 
 #### Was gut funktionierte
 
-- **Die Vorschläge aus dem September wurden umgesetzt.** Die Aufgabennummern liefen fortlaufend von A1 bis A83 und wurden nie doppelt vergeben. Fragte eine Station erneut an, verschickte die Leitstelle die noch offene Aufgabe mit derselben Nummer.
-- **Kaum eine Anfrage ging unter.** Nur eine der 88 Anfragen blieb ohne Antwort; die Station fragte nach gut vier Minuten erneut und wurde versorgt. Alle anderen Anfragen beantwortete die Leitstelle innerhalb von gut zwei Minuten.
-- **Die Teilnehmer wiederholten ihre Nachrichten** und vermerkten das meist auch gleich (`3. Wiederholung`, `5th try`). So konnte die Leitstelle die Stränge auch dann zuordnen, wenn frühere Versuche nie angekommen waren.
-- Weniger doppelte Lösungen als im September: Nur in 4 Strängen ging die Lösung zweimal ein (September: 8 Stränge, einmal sechsfach). Insgesamt kamen 67 Lösungsnachrichten für 62 Aufgaben an.
-- Nachrichten erreichten die Leitstelle über im Median 5 und maximal 17 Hops. Laut Zeitstempel der Geräte waren sie im Median rund 15 Sekunden unterwegs, über 17 Hops gut eine Minute.
-- 156 der 162 Nachrichten der Leitstelle (96&nbsp;%) wurden nachweislich von mindestens einem Repeater weitergegeben (September: 83&nbsp;%).
+- **Die Vorschläge aus dem September wurden umgesetzt.** Die Aufgabennummern liefen an beiden Tagen fortlaufend (Samstag A1 bis A83, Sonntag A1 bis A110) und wurden nie doppelt vergeben.
+- **Die Vorschläge vom Samstag griffen am Sonntag.** Jede Lösung, die bis 11:00 Uhr einging, bestätigte die Leitstelle. Die Teilnehmer übernahmen die Aufgabennummern durchweg korrekt – am Samstag war zweimal eine falsche Nummer aufgetaucht.
+- **Die Leitstelle hielt Schritt.** Auch bei 117 Anfragen in einer Stunde kam die Aufgabe im Median nach 16 Sekunden. Am Samstag musste nur bei einer von 88 Anfragen nachgehakt werden. Am Sonntag fragten fünf Stationen erneut an, weil noch keine Aufgabe gekommen war, und eine Anfrage blieb ganz ohne Antwort.
+- **Die Teilnehmer wiederholten ihre Nachrichten** und vermerkten das meist auch gleich (`3. Wiederholung`, `5th try`, `10. Try`). So konnte die Leitstelle die Stränge auch dann zuordnen, wenn frühere Versuche nie angekommen waren.
+- **Lange Wege funktionierten.** Nachrichten erreichten die Leitstelle über bis zu 17 Hops (Samstag) bzw. 25 Hops (Sonntag). Laut Zeitstempel der Geräte waren sie im Median 10 bis 15 Sekunden unterwegs, über 14 und mehr Hops rund eine Minute und über 25 Hops knapp drei Minuten.
+- An beiden Tagen wurden 96&nbsp;% der Nachrichten der Leitstelle nachweislich von mindestens einem Repeater weitergegeben (September: 83&nbsp;%).
+- Am Sonntag kamen auch die Aufgaben der letzten sechs Minuten fast alle zurück (8 von 9).
 
 #### Was sich gezeigt hat
 
-- **Lösungen gingen auf dem Weg zur Leitstelle verloren.** In 12 Strängen war die erste Lösung, die bei der Leitstelle ankam, laut Vermerk der Teilnehmer bereits eine Wiederholung – in fünf Fällen erst der vierte Versuch oder ein späterer. Ohne die Wiederholungen wären diese Stränge offen geblieben.
-- **Aufgaben gingen unterwegs verloren.** 11 Aufgaben kamen nachweislich nicht an, 9 davon, obwohl Repeater sie weitergegeben hatten. Die beiden Aufgaben, die von keinem Repeater weitergegeben wurden, kamen beide nicht an. Umgekehrt war bei jeder beantworteten Aufgabe mindestens eine Weitergabe zu hören. Am stärksten betroffen war die Station mit den meisten Hops: Ihre Aufgabe wurde dreimal verschickt, eine Lösung kam nie an.
-- **20 Aufgaben blieben ohne Lösung bei der Leitstelle.** 11 davon kamen nachweislich nicht an. Bei den übrigen 9 bleibt offen, ob die Aufgabe oder die Lösung verloren ging oder die Station nicht mehr aktiv war; 5 davon wurden erst in den letzten sechs Minuten verschickt.
-- **Falsche Aufgabennummern.** Zweimal wurde eine Lösung mit falscher Aufgabennummer geschickt (z.&nbsp;B. `A6` statt `A67`) – einmal korrigierte die Station selbst, das andere Mal blieb die Lösung unbestätigt. Eine weitere Lösung blieb ohne Bestätigung.
-- **Region-Scope:** 137 der 164 eingegangenen Nachrichten (84&nbsp;%) trugen den Scope `rheinland`, die übrigen `de-nw`, `de` oder gar keinen. Die Leitstelle erinnerte mehrfach an die Einstellung und sprach eine Station direkt an. Auch Nachrichten mit anderem Scope erreichten die Leitstelle; fünf Stationen, die ausschließlich mit `de` oder `de-nw` sendeten, schlossen sogar Nachrichtenwechsel ab. Verlassen sollte man sich darauf nicht – welche Scopes ein Repeater weiterleitet, hängt von seiner Konfiguration ab (siehe [Regionen](../meshcore/regionen.md)).
-- Zwischendurch veröffentlichte die Leitstelle Listen offener Aufgaben. Darin stand einmal eine Aufgabe, die bereits bestätigt war – die betroffene Station meldete sich daraufhin selbst.
-- Nach Ende der Übung um 11:00 Uhr fragten noch fünf Stationen an.
+- **Lösungen gingen auf dem Weg zur Leitstelle verloren.** In 12 Strängen am Samstag und 16 am Sonntag war die erste Lösung, die bei der Leitstelle ankam, laut Vermerk der Teilnehmer bereits eine Wiederholung – in 13 Fällen erst der vierte Versuch oder ein späterer, einmal sogar der zehnte. Ohne die Wiederholungen wären diese Stränge offen geblieben.
+- **Aufgaben gingen unterwegs verloren.** 11 Aufgaben am Samstag und 13 am Sonntag kamen nachweislich nicht an, die meisten davon, obwohl Repeater sie weitergegeben hatten. Selbst die Station, die fast ausschließlich über einen einzigen Hop mit der Leitstelle verbunden war, bekam 8 ihrer 38 Aufgabensendungen nicht. Von den sieben Aufgaben, die an beiden Tagen von keinem Repeater weitergegeben wurden, kam nur auf eine eine Antwort.
+- **Bestätigungen gingen verloren.** In 4 Strängen am Samstag und 6 am Sonntag ging die Lösung mehrfach ein, obwohl die Leitstelle jedes Mal bestätigt hatte – eine Station schickte ihre Lösung dreimal und erhielt vier Bestätigungen.
+- **Offene Aufgaben:** Am Samstag blieben 20, am Sonntag 24 Aufgaben ohne Lösung bei der Leitstelle. Die Hälfte der offenen Aufgaben vom Sonntag kam nachweislich nicht an. Bei den übrigen bleibt offen, ob die Aufgabe oder die Lösung verloren ging oder die Station nicht mehr aktiv war.
+- **Das Netz kam an seine Grenzen.** Gegen Ende des Sonntags meldete die Leitstelle, dass vier Repeater ihr Airtime-Limit erreicht hatten. Repeater begrenzen ihre Sendezeit; ist das Limit erreicht, geben sie Nachrichten nur noch verzögert oder gar nicht mehr weiter. Jeder Nachrichtenwechsel belegt den Kanal viermal – auf jedem Repeater entlang des Weges.
+- **Listen offener Aufgaben:** Zwischendurch veröffentlichte die Leitstelle Listen offener Aufgaben. Am Sonntag vergab sie bei einer erneuten Anfrage meist eine neue Aufgabe, statt die verlorene mit derselben Nummer noch einmal zu schicken (12 von 13 Fällen). Die Listen wurden dadurch länger und enthielten Aufgaben, die längst durch neue ersetzt waren. An beiden Tagen tauchten darin auch Aufgaben auf, die bereits bestätigt waren.
+- **Region-Scope:** An beiden Tagen trugen 84&nbsp;% der eingegangenen Nachrichten den Scope `rheinland`, die übrigen `de-nw`, `de` oder gar keinen – trotz der Erinnerungen der Leitstelle vor und während der Übung. Auch Nachrichten mit anderem Scope erreichten die Leitstelle; mehrere Stationen, die ausschließlich mit `de` oder `de-nw` sendeten, schlossen sogar Nachrichtenwechsel ab. Verlassen sollte man sich darauf nicht – welche Scopes ein Repeater weiterleitet, hängt von seiner Konfiguration ab (siehe [Regionen](../meshcore/regionen.md)).
+- Nach Ende der Übung um 11:00 Uhr fragten am Samstag noch fünf Stationen an, am Sonntag eine. Am Sonntag trafen außerdem noch zwei Lösungen nach 11:00 Uhr ein, die unbestätigt blieben.
 
-#### Für Sonntag
+#### Für die nächste Übung
 
-- **Teilnehmer:** Weiter wiederholen, wenn nach zwei bis drei Minuten keine Aufgabe oder Bestätigung kommt, und die Wiederholung vermerken. Über viele Hops lohnt sich vorher etwas Geduld – dreimal kreuzte sich eine erneute Anfrage mit der bereits verschickten Aufgabe.
-- **Teilnehmer:** Die Aufgabennummer aus der Aufgabe genau übernehmen.
+- **Teilnehmer:** Weiter wiederholen, wenn nach zwei bis drei Minuten keine Aufgabe oder Bestätigung kommt, und die Wiederholung vermerken. Über viele Hops lohnt sich vorher etwas Geduld.
+- **Teilnehmer:** Zwischen den Nachrichtenwechseln eine Pause einlegen. Wer in kurzer Folge viele Aufgaben abholt, verbraucht Sendezeit auf den Repeatern, die anderen Stationen dann fehlt.
 - **Teilnehmer:** Den Scope `rheinland` vor Übungsbeginn prüfen – wie das geht, steht auf der [Regionen-Seite](../meshcore/regionen.md).
-- **Leitstelle:** Jede eingegangene Lösung bestätigen.
-- **Leitstelle:** In den letzten Minuten kommen neue Aufgaben kaum noch zurück. Das Ende der Aufgabenvergabe einige Minuten vor Schluss ansagen.
+- **Leitstelle:** Fragt eine Station erneut an, die noch offene Aufgabe mit derselben Nummer noch einmal schicken – so wie am Samstag. Das hält die Listen offener Aufgaben kurz und aktuell.
+- **Leitstelle:** Auch Lösungen, die kurz nach Übungsende eintreffen, noch bestätigen.
 
-### Zwischenfazit
+### Fazit
 
-Der feste Nachrichtenwechsel hat sich auch bei größerer Beteiligung bewährt: Von 82 verschickten Aufgaben durchliefen 60 (73&nbsp;%) den vollständigen Nachrichtenwechsel – bei 326 Nachrichten in einer Stunde und mehr Stationen als je zuvor. Die Leitstelle behielt auch in Spitzenzeiten den Überblick, und die Teilnehmer gingen routiniert mit Verlusten im Netz um. Herzlichen Dank an alle Teilnehmer! Die Auswertung vom Sonntag folgt.
+Der feste Nachrichtenwechsel hat sich auch bei der bisher größten Beteiligung bewährt: Von 192 verschickten Aufgaben durchliefen 144 (75&nbsp;%) den vollständigen Nachrichtenwechsel – bei 756 Nachrichten in zwei Stunden. Die Vorschläge vom Samstag wurden schon am Sonntag umgesetzt, die Leitstelle behielt auch in Spitzenzeiten den Überblick, und die Teilnehmer gingen routiniert mit Verlusten im Netz um. Gleichzeitig hat der Sonntag gezeigt, wo die Grenzen liegen: Bei rund 430 Nachrichten pro Stunde erreichten erste Repeater ihr Airtime-Limit. Herzlichen Dank an alle Teilnehmer!
 
 </details>
 
