@@ -8,7 +8,7 @@ description: Ankündigung der nächsten Notfunkübung für die Mesh-Rheinland-Co
 # Nächste Notfunkübung
 
 :::note[Auswertung vom 28. und 29. November 2026]
-Die Notfunkübung des DARC Distrikts G ist vorbei. Ankündigung und Auswertung findet ihr unter [Letzte Notfunkübungen](./letzte-uebungen.md).
+Die Notfunkübung des DARC Distrikts G ist vorbei. Die Auswertung findet ihr unter [Letzte Notfunkübungen](./letzte-uebungen.md).
 :::
 
 Aktuell ist keine Notfunkübung geplant.
