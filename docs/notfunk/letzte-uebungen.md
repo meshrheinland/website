@@ -18,6 +18,12 @@ Am **Wochenende, den 28. und 29. November 2026** fand eine zweitägige Notfunkü
 
 ## Auswertung
 
+### Sprechfunk, Winlink und VarAC
+
+Der Betrieb auf den Amateurfunk-Betriebsarten verlief wie angekündigt. An beiden Tagen kamen zusammen **73 Verbindungen** zustande: **28** über das Bonner Notfunkrelais **DBØDBN**, **11** auf Simplex (144,675&nbsp;MHz, am Samstag mit der Leitstelle **DLØOV** auf der Burg Limperich), **25** über Winlink mit **DL4FP** und **DG5CW** sowie **9** über VarAC mit **DL3KAV** auf 7,105&nbsp;MHz.
+
+### MeshCore
+
 **Samstag und Sonntag, jeweils 10:00 – 11:00 Uhr:** **MeshCore**, Kanal: #emergency, Scope: `rheinland` – Übungsverkehr nach [Übungsablauf Option B](#uebungsablauf-option-b)
 
 Grundlage ist der Mitschnitt der Leitstelle **LST-BN** auf dem Kanal #emergency an beiden Tagen jeweils zwischen **10:00 und 11:00 Uhr**. Anfragen, die vorher oder nachher eingingen, wurden nicht mitgezählt. Betrachtet wurden wie im September die einzelnen Kommunikationsstränge je Station – von der Anfrage über Aufgabe und Lösung bis zur Bestätigung durch die Leitstelle.
@@ -80,7 +86,7 @@ Im Median dauerte es an beiden Tagen rund **15 Sekunden** von der Anfrage bis zu
 
 ### Fazit
 
-Der feste Nachrichtenwechsel hat sich auch bei der bisher größten Beteiligung bewährt: Von 192 verschickten Aufgaben durchliefen 144 (75&nbsp;%) den vollständigen Nachrichtenwechsel – bei 756 Nachrichten in zwei Stunden. Die Vorschläge vom Samstag wurden schon am Sonntag umgesetzt, die Leitstelle behielt auch in Spitzenzeiten den Überblick, und die Teilnehmer gingen routiniert mit Verlusten im Netz um. Gleichzeitig hat der Sonntag gezeigt, wo die Grenzen liegen: Bei rund 430 Nachrichten pro Stunde erreichten erste Repeater ihr Airtime-Limit. Herzlichen Dank an alle Teilnehmer!
+An beiden Tagen herrschte auf allen fünf Kommunikationswegen Betrieb: Über Relais, Simplex, Winlink und VarAC kamen zusammen 73 Verbindungen zustande. Auf MeshCore hat sich der feste Nachrichtenwechsel auch bei der bisher größten Beteiligung bewährt: Von 192 verschickten Aufgaben durchliefen 144 (75&nbsp;%) den vollständigen Nachrichtenwechsel – bei 756 Nachrichten in zwei Stunden. Die Vorschläge vom Samstag wurden schon am Sonntag umgesetzt, die Leitstelle behielt auch in Spitzenzeiten den Überblick, und die Teilnehmer gingen routiniert mit Verlusten im Netz um. Gleichzeitig hat der Sonntag gezeigt, wo die Grenzen liegen: Bei rund 430 Nachrichten pro Stunde erreichten erste Repeater ihr Airtime-Limit. Herzlichen Dank an alle Teilnehmer!
 
 </details>
 
