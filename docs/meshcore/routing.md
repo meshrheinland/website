@@ -172,33 +172,38 @@ Bob empfängt!
 
 ## Repeater-IDs
 
-Jeder Repeater ist im Path durch eine **1-Byte-ID** identifiziert.
+Jeder Repeater ist im Path durch ein **Präfix seines Public Keys** identifiziert. Seit MeshCore 1.14 kann dieses Präfix **1, 2 oder 3 Bytes** lang sein.
 
 ### Herkunft der ID
 
-Die Repeater-ID ist das **erste Byte des 32-Byte Public Keys**:
+Die Repeater-ID besteht aus den **ersten Bytes des 32-Byte-Public-Keys**:
 
 ```
 Public Key:  FE 56 16 14 0E 71 B9 E0 1E 5D A7 51 03 F5 65 50 ...
                 ↓
-Repeater-ID: 0xFE
+1-Byte-ID:   0xFE
+2-Byte-ID:   0xFE56
 ```
 
-Das ergibt **254 mögliche IDs** (0x00–0xFF minus reservierte Werte). Kollisionen sind wahrscheinlich und bewusst eingeplant.
+Public Keys, die mit `0x00` oder `0xFF` beginnen, vermeidet die Firmware bei der Schlüsselerzeugung und lehnt sie beim Import (`set prv.key`) ab. Mit 1-Byte-IDs gibt es daher **254 mögliche IDs**, Kollisionen sind entsprechend häufig. Mit 2-Byte-IDs sind es 254 × 256 = **65.024**. Mehr dazu auf der Seite [Node-ID-Kollisionen vermeiden](node-id-kollisionen.md).
 
-### Warum nur 1 Byte?
+### Hash-Größe und maximale Hops
 
-Airtime ist die wertvollste Ressource im Mesh:
+Bei FLOOD legt der **Absender** die Hash-Größe fest (Companion: App-Einstellung „Default Path Hash Size“, Repeater für eigene FLOOD-Adverts: `set path.hash.mode`). Weiterleitende Repeater übernehmen diese Größe unabhängig von ihrer eigenen Einstellung. Bei DIRECT ergibt sie sich aus dem vorgegebenen Pfad. Die Firmware verwendet standardmäßig **1 Byte**, unser [Repeater-Setup](repeater-setup.md) stellt mit `set path.hash.mode 1` auf 2 Bytes um.
 
-| | 1-Byte-ID | 2-Byte-ID (hypothetisch) |
+Der Path ist auf **64 Bytes** begrenzt, die Hop-Anzahl wird in 6 Bit gespeichert:
+
+| Hash-Größe | Maximal darstellbare Hops | Path bei max. Hops |
 |---|---|---|
-| **Path bei 64 Hops** | 64 × 1 = **64 Bytes** | 64 × 2 = **128 Bytes** |
-| **Max. Payload** | **184 Bytes** | ~120 Bytes |
-| **Airtime** | optimal | +50% länger |
+| 1 Byte | 63 | 63 Bytes |
+| 2 Bytes | 32 | 64 Bytes |
+| 3 Bytes | 21 | 63 Bytes |
+
+Je nach Größe kosten IDs gegenüber 1-Byte-IDs ein oder zwei zusätzliche Bytes pro Hop und damit gegebenenfalls mehr Airtime, verringern aber Kollisionen deutlich.
 
 ### Verhalten bei Kollisionen
 
-Wenn zwei Repeater dieselbe 1-Byte-ID haben:
+Wenn zwei Repeater dieselbe ID haben (bei 1-Byte-IDs häufig, bei 2-Byte-IDs selten):
 
 | | Auswirkung |
 |---|---|
@@ -254,7 +259,7 @@ uint32_t delay = random(0, 5 * t);
 ```
 
 **Der `direct_tx_delay_factor` ist konfigurierbar:**
-- **Default**: `0.2` (Repeater/Room Server/Sensor)
+- **Default**: `0.3` (Repeater), `0.2` (Room Server/Sensor)
 - **Bereich**: `0.0 - 2.0`
 - **CLI-Kommando**: `set direct.txdelay <wert>`
 
@@ -262,7 +267,8 @@ uint32_t delay = random(0, 5 * t);
 
 | direct_tx_delay_factor | t | DIRECT TX Delay | Zweck |
 |------------------------|---|-----------------|-------|
-| **0.2** (Default) | 40 ms | 0-200 ms | Geringe Kollisionsvermeidung |
+| **0.3** (Default Repeater) | 60 ms | 0-300 ms | Geringe Kollisionsvermeidung |
+| **0.2** (Default Room Server/Sensor) | 40 ms | 0-200 ms | Geringe Kollisionsvermeidung |
 | **0.0** | 0 ms | 0 ms | Keine Verzögerung (minimale Latenz) |
 | **0.5** | 100 ms | 0-500 ms | Wie FLOOD txdelay |
 
@@ -271,9 +277,9 @@ uint32_t delay = random(0, 5 * t);
 | Routing-Modus | TX Delay | Grund |
 |---------------|----------|-------|
 | **FLOOD** | 0-500 ms (random) | Kollisionsvermeidung |
-| **DIRECT** | 0-200 ms (random) | Geringe Kollisionsvermeidung, niedrige Latenz |
+| **DIRECT** | 0-300 ms (random) | Geringe Kollisionsvermeidung, niedrige Latenz |
 
-*Bei den jeweiligen Default-Faktoren und 200 ms Airtime.
+*Bei den Repeater-Default-Faktoren und 200 ms Airtime.
 
 ## Prioritäten
 
@@ -333,12 +339,13 @@ sequenceDiagram
 
 **Hash-Berechnung:**
 ```cpp
-SHA256(payload_type + payload_len + payload)
+SHA256(payload_type + payload)                 // gekürzt auf 8 Bytes
+SHA256(payload_type + path_len + payload)      // nur bei TRACE-Paketen
 ```
 
 **Wichtig:**
-- Der Hash berücksichtigt **nicht** den Path
-- Dasselbe Paket über verschiedene Wege hat denselben Hash
+- Der Hash berücksichtigt **nicht** den Path (Ausnahme: TRACE)
+- Bei Nicht-TRACE-Paketen hat dasselbe Paket über verschiedene Wege denselben Hash
 - Verhindert Endlos-Schleifen im Mesh
 
 ## Vollständiges FLOOD-Beispiel
@@ -410,14 +417,14 @@ sequenceDiagram
 | **Zweck** | Broadcast (Öffentlich) oder Path Learning (Privat) | Effiziente Punkt-zu-Punkt-Zustellung |
 | **Path** | Wächst (jeder Hop hängt sich an) | Schrumpft (jeder Hop entfernt sich) |
 | **Weiterleitung** | Alle Repeater | Nur Hops im Path |
-| **TX Delay** | 0-500 ms (random, konfigurierbar)* | 0-200 ms (random, konfigurierbar)** |
+| **TX Delay** | 0-500 ms (random, konfigurierbar)* | 0-300 ms (random, konfigurierbar)** |
 | **Priorität** | path_len | 0 (höchste) |
 | **Duplikate** | Viele (über verschiedene Wege) | Keine |
 | **Airtime** | Hoch | Niedrig |
 | **Anwendung** | Öffentliche Kanäle (immer) + erste private Nachricht | Folgende private Nachrichten |
 
 *TX Delay: `tx_delay_factor` (Default: `0.5`)
-**DIRECT TX Delay: `direct_tx_delay_factor` (Default: `0.2`, ergibt 0-200ms bei 200ms Airtime)
+**DIRECT TX Delay: `direct_tx_delay_factor` (Default Repeater: `0.3`, ergibt 0-300ms bei 200ms Airtime)
 
 **Best Practice:**
 

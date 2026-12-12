@@ -171,7 +171,9 @@ Byte  6-8:  Path (3 Node-Hashes à 1 Byte)
 Byte  9+:   Payload
 ```
 
-**Gesamtlänge in Bytes**: 6 + Path-Länge + Payload-Länge
+Das Path-Length-Byte enthält seit MeshCore 1.14 zwei Angaben: Bits 0–5 = Anzahl der Hops, Bits 6–7 = Hash-Größe minus 1. `0x03` bedeutet 3 Hops à 1 Byte (3 Path-Bytes), `0x43` 3 Hops à 2 Bytes (6 Path-Bytes).
+
+**Gesamtlänge in Bytes**: 6 + Path-Bytes + Payload-Länge
 
 ## Längenbestimmung
 
@@ -181,7 +183,8 @@ Das Mesh-Protokoll speichert **keine** explizite Payload-Länge. Diese wird impl
 
 **Formel**:
 ```
-payload_len = total_frame_len - header_size - transport_codes_size - 1 - path_len
+path_bytes  = (path_len & 63) × ((path_len >> 6) + 1)
+payload_len = total_frame_len - header_size - transport_codes_size - 1 - path_bytes
 ```
 
 ## Beispiele
@@ -475,7 +478,7 @@ flowchart TD
     D -->|Nein| F[Path Length lesen: 1 Byte]
     E --> F
 
-    F --> G[Path lesen: path_len Bytes]
+    F --> G[Path lesen: Hop-Anzahl × Hash-Größe Bytes]
     G --> H[Payload = Rest des Frames]
 
     H --> I{Payload-Typ?}
