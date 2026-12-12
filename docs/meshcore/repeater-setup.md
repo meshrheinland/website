@@ -82,8 +82,22 @@ Die Radio-Parameter sollten automatisch korrekt gesetzt sein:
 - **Bandwidth**: 62.5 kHz
 - **Spreading Factor**: 8
 - **Coding Rate**: 8
-- **TX Power**: 22 dBm
+- **TX Power**: abhängig von Board, Antenne und Verlusten im Sendeweg (siehe Hinweis unten)
 - **Duty Cycle**: 10%
+
+:::warning[Sendeleistung und ERP-Grenze]
+Der eingestellte TX-Power-Wert ist der Sollwert für die Ausgangsleistung des Funkchips (z. B. SX1262). Einige Boards haben dahinter einen zusätzlichen Verstärker (PA), z. B. der [Heltec V4](../hardware/geraete#heltec-v4). Dort liegt die Leistung am Antennenanschluss deutlich über dem eingestellten Wert.
+
+In Deutschland sind im Bereich 869,4–869,65 MHz höchstens **500 mW ERP (ca. 27 dBm)** erlaubt ([BNetzA Vfg. 91/2025, Nr. 54](https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/Allgemeinzuteilungen/_DL/vfg91_2025.pdf?__blob=publicationFile&v=3#page=17)). Der Antennengewinn zählt mit:
+
+```
+ERP (dBm) = Leistung am Antennenanschluss (dBm) + Antennengewinn (dBi) − Verluste im Sendeweg (dB) − 2,15
+```
+
+Beispiel Heltec V4.3 (KCT8103L): Eine vorläufige leitungsgebundene Messung an einem Board (tinySA, Median aus je drei Messungen, Messunsicherheit nicht bestimmt) ergab bei TX 10 rund 22 dBm, bei TX 14 rund 25 dBm und bei TX 16 rund 26 dBm. Von TX 16 bis TX 22 war auf diesem Board keine weitere Leistungssteigerung messbar. Andere Revisionen (z. B. V4.2 mit GC1109) können abweichen. Mit einer 5-dBi-Antenne ergibt TX 16 rechnerisch rund 29 dBm ERP vor Verlusten im Sendeweg, also über der Grenze, solange diese Verluste unter etwa 2 dB liegen. MeshCore (v1.18.0) setzt beim Heltec V4 standardmäßig TX 10, laut Kommentar im Quellcode rund 22 dBm am Ausgang. Messung und Methode: [kernel-error.de, Teil 4](https://www.kernel-error.de/2026/12/01/lora-mesh-meshcore-teil-4-antennen-kabel-messen/).
+
+Bei Boards mit PA die TX Power also nicht pauschal auf 22 setzen, sondern zusammen mit Antenne und Kabel nachrechnen.
+:::
 
 :::info[Duty Cycle]
 `set dutycycle 10` begrenzt die Sendezeit auf 10 % (ETSI EN300.220-2 für Deutschland).
