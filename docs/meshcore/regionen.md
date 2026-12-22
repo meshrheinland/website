@@ -19,7 +19,7 @@ Der gewählte Scope beeinflusst nur deine gesendeten Nachrichten. Empfangen kann
 
 - Reduzierung der Menge übermittelter Nachrichten
 - Vermeidung von Kollisionen und überforderten Repeatern
-- Standardmäßig werden Nachrichten über 64 Hops weitergeleitet – oft unnötig weit
+- Standardmäßig werden Nachrichten über bis zu 63 Hops (32 bei 2-Byte-IDs) weitergeleitet – oft unnötig weit
 
 ![Region Scopes Illustration](/img/meshcore/region-scopes.png)
 

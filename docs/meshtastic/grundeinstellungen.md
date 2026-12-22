@@ -7,7 +7,7 @@ sidebar_position: 3
 Nach dem Flashen der Firmware verbindest du dich per App oder Web‑Client mit deinem Gerät und nimmst die folgenden Einstellungen vor.
 
 :::warning[Lokale Vorschriften]
-Bitte beachte lokale Funkrichtlinien (z. B. Duty Cycle im 868‑MHz‑Band). Stelle die Region auf EU868 und achte darauf, dass Sendeleistung plus Antennengewinn die erlaubten 27 dBm nicht überschreiten.
+Bitte beachte lokale Funkrichtlinien (z. B. Duty Cycle im 868‑MHz‑Band). Stelle die Region auf EU868 und achte darauf, dass du die erlaubten 500 mW ERP (ca. 27 dBm) nicht überschreitest: Sendeleistung (dBm) plus Antennengewinn (dBi) minus Kabelverluste (dB) dürfen zusammen höchstens rund 29 dBm ergeben.
 :::
 
 ## Region: EU868
