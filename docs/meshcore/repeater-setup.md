@@ -82,21 +82,29 @@ Die Radio-Parameter sollten automatisch korrekt gesetzt sein:
 - **Bandwidth**: 62.5 kHz
 - **Spreading Factor**: 8
 - **Coding Rate**: 8
-- **TX Power**: abhängig von Board, Antenne und Verlusten im Sendeweg (siehe Hinweis unten)
+- **TX Power**: 22 dBm bei Boards ohne Verstärker (PA), 10 dBm beim Heltec V4 (siehe Hinweis unten)
 - **Duty Cycle**: 10%
 
 :::warning[Sendeleistung und ERP-Grenze]
-Der eingestellte TX-Power-Wert ist der Sollwert für die Ausgangsleistung des Funkchips (z. B. SX1262). Einige Boards haben dahinter einen zusätzlichen Verstärker (PA), z. B. der [Heltec V4](../hardware/geraete#heltec-v4). Dort liegt die Leistung am Antennenanschluss deutlich über dem eingestellten Wert.
-
 In Deutschland sind im Bereich 869,4–869,65 MHz höchstens **500 mW ERP (ca. 27 dBm)** erlaubt ([BNetzA Vfg. 91/2025, Nr. 54](https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/Allgemeinzuteilungen/_DL/vfg91_2025.pdf?__blob=publicationFile&v=3#page=17)). Der Antennengewinn zählt mit:
 
 ```
 ERP (dBm) = Leistung am Antennenanschluss (dBm) + Antennengewinn (dBi) − Verluste im Sendeweg (dB) − 2,15
 ```
 
-Beispiel Heltec V4.3 (KCT8103L): Eine vorläufige leitungsgebundene Messung an einem Board (tinySA, Median aus je drei Messungen, Messunsicherheit nicht bestimmt) ergab bei TX 10 rund 22 dBm, bei TX 14 rund 25 dBm und bei TX 16 rund 26 dBm. Von TX 16 bis TX 22 war auf diesem Board keine weitere Leistungssteigerung messbar. Andere Revisionen (z. B. V4.2 mit GC1109) können abweichen. Mit einer 5-dBi-Antenne ergibt TX 16 rechnerisch rund 29 dBm ERP vor Verlusten im Sendeweg, also über der Grenze, solange diese Verluste unter etwa 2 dB liegen. MeshCore (v1.18.0) setzt beim Heltec V4 standardmäßig TX 10, laut Kommentar im Quellcode rund 22 dBm am Ausgang. Messung und Methode: [kernel-error.de, Teil 4](https://www.kernel-error.de/2026/12/01/lora-mesh-meshcore-teil-4-antennen-kabel-messen/).
+**Boards ohne PA:** Die eingestellte TX Power entspricht ungefähr der Leistung am Antennenanschluss. Mit 22 dBm und einer 8-dBi-Antenne liegst du ohne Verluste bei rund 28 dBm ERP und damit bereits über der Grenze.
 
-Bei Boards mit PA die TX Power also nicht pauschal auf 22 setzen, sondern zusammen mit Antenne und Kabel nachrechnen.
+**Boards mit PA:** Ein zusätzlicher Verstärker hebt die Leistung deutlich über den eingestellten Wert, z. B. beim [Heltec V4](../hardware/geraete#heltec-v4). Richtwerte für den Heltec V4.3:
+
+| TX Power (eingestellt) | Leistung am Antennenanschluss | ERP mit 5-dBi-Antenne (ohne Verluste) |
+|---|---|---|
+| 10 (Default) | ca. 22 dBm | ca. 25 dBm |
+| 14 | ca. 25 dBm | ca. 28 dBm |
+| 16–22 | ca. 26 dBm | ca. 29 dBm |
+
+*Einzelmessung an einem Board, andere Boards und Revisionen können abweichen.*
+
+Rechne die TX Power deshalb bei jedem Board zusammen mit Antenne und Kabel nach und reduziere sie bei Bedarf.
 :::
 
 :::info[Duty Cycle]
