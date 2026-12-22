@@ -103,7 +103,7 @@ Für erweiterte Einstellungen, die über die Web-Oberfläche hinausgehen, steht 
 
 ## Node-ID-Kollisionen vermeiden
 
-Seit MeshCore 1.14 werden **2-Byte-Node-IDs** verwendet, was Kollisionen deutlich unwahrscheinlicher macht. Es ist dennoch ratsam, vor dem Deployment zu prüfen, dass kein anderer Repeater in deiner direkten Funkreichweite dieselbe 2-Byte-ID hat.
+Seit MeshCore 1.14 können **2-Byte-Node-IDs** verwendet werden (`set path.hash.mode 1`, siehe Cheat Sheet oben), was Kollisionen deutlich unwahrscheinlicher macht. Es ist dennoch ratsam, vor dem Deployment zu prüfen, dass kein anderer Repeater in deiner direkten Funkreichweite dieselbe 2-Byte-ID hat.
 
 Mehr dazu und eine Schritt-für-Schritt-Anleitung zum Generieren eines Custom Keys findest du auf der Seite [Node-ID-Kollisionen vermeiden](node-id-kollisionen.md).
 

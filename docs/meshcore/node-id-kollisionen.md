@@ -4,18 +4,21 @@ MeshCore identifiziert Repeater im Routing über einen Prefix des Public Keys. S
 
 ## Was hat sich mit Version 1.14 geändert?
 
-Vor 1.14 wurde nur das **erste Byte** des Public Keys als Node-ID verwendet – das bedeutete lediglich 255 mögliche IDs. Bei dichten Netzwerken war die Kollisionsgefahr entsprechend hoch.
+Vor 1.14 wurde nur das **erste Byte** des Public Keys als Node-ID verwendet – das bedeutete lediglich 254 mögliche IDs (`0x00` und `0xFF` sind reserviert). Bei dichten Netzwerken war die Kollisionsgefahr entsprechend hoch.
 
-Ab Version 1.14 werden **2-Byte-IDs** als Standard für das Routing genutzt. Das ergibt über 65.000 mögliche Kombinationen. Kollisionen auf dem ersten Byte allein sind damit kein kritisches Problem mehr.
+Ab Version 1.14 können **2-Byte-IDs** für das Routing genutzt werden. Das ergibt über 65.000 mögliche Kombinationen. Bei Verwendung von 2- oder 3-Byte-IDs sind Kollisionen auf dem ersten Byte allein damit kein kritisches Problem mehr.
+
+Der Default der Firmware ist allerdings weiterhin **1 Byte**. Wie du auf 2 Bytes umstellst, steht unter [Hash-Größe und maximale Hops](routing.md#hash-größe-und-maximale-hops).
 
 **Was bleibt relevant:** In unmittelbarer Funkreichweite sollten keine zwei Repeater dieselbe **2-Byte-Node-ID** haben, da Routing-Pfade über diesen Prefix gespeichert werden.
 
 ## Kollisionswahrscheinlichkeit mit 2-Byte-IDs
 
-Mit 65.535 möglichen 2-Byte-IDs ist die Wahrscheinlichkeit einer zufälligen Kollision selbst in größeren Netzwerken gering:
+Mit 65.024 möglichen 2-Byte-IDs ist die Wahrscheinlichkeit einer zufälligen Kollision selbst in größeren Netzwerken gering. Bei zufällig und unabhängig gewählten IDs gilt:
 
-- Bei 10 Repeatern in der Nähe: < 0,1 %
-- Bei 100 Repeatern: < 0,8 %
+- Bei 10 Repeatern: rund 0,07 %, dass mindestens zwei dieselbe ID haben
+- Bei 100 Repeatern: rund 7,3 %, dass mindestens zwei dieselbe ID haben
+- Ein neuer Repeater trifft bei 100 vorhandenen mit rund 0,15 % eine bereits vergebene ID
 
 Ein bewusstes Prüfen lohnt sich dennoch, insbesondere vor dem Deployment eines neuen Repeaters.
 
@@ -50,7 +53,7 @@ Der neue Key wird erst nach einem Neustart aktiv.
 
 **Sind Kollisionen bei Companion-Nodes auch ein Problem?**
 
-Nein. Companions leiten keine Nachrichten weiter und sind nicht Teil der Routing-Pfade. Kollisionen betreffen nur Repeater.
+Nein. Companions leiten in der üblichen Konfiguration keine Pakete weiter und tauchen deshalb nicht im Routing-Pfad auf. Relevant sind Kollisionen vor allem bei Repeatern.
 
 **Kann ich die ID nach dem Flashen noch ändern?**
 
