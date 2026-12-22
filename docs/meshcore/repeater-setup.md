@@ -82,8 +82,30 @@ Die Radio-Parameter sollten automatisch korrekt gesetzt sein:
 - **Bandwidth**: 62.5 kHz
 - **Spreading Factor**: 8
 - **Coding Rate**: 8
-- **TX Power**: 22 dBm
+- **TX Power**: 22 dBm bei Boards ohne Verstärker (PA), 10 dBm beim Heltec V4 (siehe Hinweis unten)
 - **Duty Cycle**: 10%
+
+:::warning[Sendeleistung und ERP-Grenze]
+In Deutschland sind im Bereich 869,4–869,65 MHz höchstens **500 mW ERP (ca. 27 dBm)** erlaubt ([BNetzA Vfg. 91/2025, Nr. 54](https://www.bundesnetzagentur.de/DE/Fachthemen/Telekommunikation/Frequenzen/Allgemeinzuteilungen/_DL/vfg91_2025.pdf?__blob=publicationFile&v=3#page=17)). Der Antennengewinn zählt mit:
+
+```
+ERP (dBm) = Leistung am Antennenanschluss (dBm) + Antennengewinn (dBi) − Verluste im Sendeweg (dB) − 2,15
+```
+
+**Boards ohne PA:** Die eingestellte TX Power entspricht ungefähr der Leistung am Antennenanschluss. Mit 22 dBm und einer 8-dBi-Antenne liegst du ohne Verluste bei rund 28 dBm ERP und damit bereits über der Grenze.
+
+**Boards mit PA:** Ein zusätzlicher Verstärker hebt die Leistung deutlich über den eingestellten Wert, z. B. beim [Heltec V4](../hardware/geraete#heltec-v4). Richtwerte für den Heltec V4.3:
+
+| TX Power (eingestellt) | Leistung am Antennenanschluss | ERP mit 5-dBi-Antenne (ohne Verluste) |
+|---|---|---|
+| 10 (Default) | ca. 22 dBm | ca. 25 dBm |
+| 14 | ca. 25 dBm | ca. 28 dBm |
+| 16–22 | ca. 26 dBm | ca. 29 dBm |
+
+*Einzelmessung an einem Board, andere Boards und Revisionen können abweichen.*
+
+Rechne die TX Power deshalb bei jedem Board zusammen mit Antenne und Kabel nach und reduziere sie bei Bedarf.
+:::
 
 :::info[Duty Cycle]
 `set dutycycle 10` begrenzt die Sendezeit auf 10 % (ETSI EN300.220-2 für Deutschland).
