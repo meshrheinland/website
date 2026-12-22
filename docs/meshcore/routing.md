@@ -303,12 +303,12 @@ graph TB
     A[Empfangenes Paket] --> B{Routing-Modus?}
 
     B -->|DIRECT| C[Priorität 0<br/>HÖCHSTE]
-    B -->|FLOOD| D{Path Length?}
+    B -->|FLOOD| D{Hop-Anzahl?}
 
     D -->|"Path=[]"| E[Priorität 0]
     D -->|"Path=[0xA1]"| F[Priorität 1]
     D -->|"Path=[0xA1,0xB2]"| G[Priorität 2]
-    D -->|"Path=[...]"| H[Priorität = path_len]
+    D -->|"Path=[...]"| H[Priorität = Hop-Anzahl]
 
     style C fill:#e3f2fd,stroke:#1976d2,stroke-width:3px
     style E fill:#e8f5e9,stroke:#388e3c,stroke-width:3px
@@ -319,8 +319,8 @@ graph TB
 
 **Regel:**
 ```cpp
-priority = path_len  // bei FLOOD
-priority = 0         // bei DIRECT
+priority = path_len & 63  // bei FLOOD: Hop-Anzahl (ohne Hash-Größe)
+priority = 0              // bei DIRECT
 ```
 
 **Bedeutung:**
@@ -431,7 +431,7 @@ sequenceDiagram
 | **Path** | Wächst (jeder Hop hängt sich an) | Schrumpft (jeder Hop entfernt sich) |
 | **Weiterleitung** | Alle Repeater | Nur Hops im Path |
 | **TX Delay** | 0-500 ms (random, konfigurierbar)* | 0-300 ms (random, konfigurierbar)** |
-| **Priorität** | path_len | 0 (höchste) |
+| **Priorität** | Hop-Anzahl | 0 (höchste) |
 | **Duplikate** | Viele (über verschiedene Wege) | Keine |
 | **Airtime** | Hoch | Niedrig |
 | **Anwendung** | Öffentliche Kanäle (immer) + erste private Nachricht | Folgende private Nachrichten |
