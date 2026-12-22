@@ -108,7 +108,20 @@ Als Repeater-Betreiber legst du über die CLI fest, welche Regionen dein Repeate
 
 Regionen werden über die CLI des Repeaters konfiguriert (USB, Seriell oder Remote via App):
 
+### Welche Regionen passen zu meinem Repeater?
+
+Die Liste oben ist eine Übersicht und keine Pflichtliste. Welche Regionen sinnvoll sind, hängt vom Standort ab. Jede zusätzliche Region kann die Sendezeit erhöhen, wenn entsprechender Verkehr weitergeleitet wird. Vor dem Eintragen helfen ein paar Fragen:
+
+1. **Wo steht der Repeater?** Bundesland und die Region vor Ort gehören in der Regel dazu.
+2. **Wie weit reicht er wirklich?** Entscheidend ist, wen der Repeater direkt und stabil erreicht. Ein Nachbar, der nur ab und zu mit schlechtem SNR auftaucht, ist kein guter Grund für eine weitere Region.
+3. **Was führen die Nachbarn?** Für die Weiterleitung über mehrere Hops ist es hilfreich, wenn benachbarte Repeater dieselbe Region unterstützen. Direkt gehörte Nachbarn zeigt `neighbors`. Ihre Regionen findet man, sofern bekannt, z. B. in [CoreScope](https://corescope.meshrheinland.de/).
+4. **Steht er an einer Grenze?** Wer das Nachbarland oder die Nachbarregion mitversorgt, nimmt deren Region dazu (z. B. `de-rp` im südlichen Rheinland).
+
+Ein Repeater mitten in Köln braucht `eifel` meist nicht, ein Repeater am Rand der Eifel braucht `ruhrgebiet` oder `niederrhein` meist nicht. Bei mehreren Repeatern lohnt es sich, die Liste für jeden Standort einzeln zu prüfen. Wer unsicher ist, fragt am besten kurz in der Community nach.
+
 ### Beispiel: Alle Rheinland-Regionen anlegen
+
+Das Beispiel enthält alle Regionen der Übersicht. Übernimm daraus nur die Blöcke, die zu deinem Standort passen.
 
 ```bash
 region put europe
@@ -163,6 +176,7 @@ region save
 
 - `region put <name>` – Fügt eine Region zur Liste hinzu
 - `region allowf <name>` – Erlaubt Flood-Weiterleitung für diese Region
+- `region remove <name>` – Entfernt die Region mit genau diesem Namen (danach `region save` nicht vergessen)
 - `region save` – Speichert die Konfiguration dauerhaft
 - `region default <name>` - gibt den Adverts des Repeaters auch den Scope
 - `region home <name>` - wird nicht verwendet, kann aber bereits gesetzt werden
