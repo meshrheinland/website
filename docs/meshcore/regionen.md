@@ -106,22 +106,24 @@ Die Beispiele zeigen die Rheinland-Regionen. Je nach Standort wirst du andere Re
 
 Als Repeater-Betreiber legst du über die CLI fest, welche Regionen dein Repeater weiterleitet.
 
-Regionen werden über die CLI des Repeaters konfiguriert (USB, Seriell oder Remote via App):
-
 ### Welche Regionen passen zu meinem Repeater?
 
-Die Liste oben ist eine Übersicht und keine Pflichtliste. Welche Regionen sinnvoll sind, hängt vom Standort ab. Jede zusätzliche Region kann die Sendezeit erhöhen, wenn entsprechender Verkehr weitergeleitet wird. Vor dem Eintragen helfen ein paar Fragen:
+Die Liste oben ist eine Übersicht und keine Pflichtliste. Jede zusätzliche Region kann die Sendezeit deines Repeaters erhöhen, wenn er entsprechenden Verkehr weiterleitet.
 
-1. **Wo steht der Repeater?** Bundesland und die Region vor Ort gehören in der Regel dazu.
-2. **Wie weit reicht er wirklich?** Entscheidend ist, wen der Repeater direkt und stabil erreicht. Ein Nachbar, der nur ab und zu mit schlechtem SNR auftaucht, ist kein guter Grund für eine weitere Region.
-3. **Was führen die Nachbarn?** Für die Weiterleitung über mehrere Hops ist es hilfreich, wenn benachbarte Repeater dieselbe Region unterstützen. Direkt gehörte Nachbarn zeigt `neighbors`. Ihre Regionen findet man, sofern bekannt, z. B. in [CoreScope](https://corescope.meshrheinland.de/).
-4. **Steht er an einer Grenze?** Wer das Nachbarland oder die Nachbarregion mitversorgt, nimmt deren Region dazu (z. B. `de-rp` im südlichen Rheinland).
+**Basis für jeden Repeater im Rheinland:** `europe`, `eu`, `de`, dein Bundesland (z. B. `de-nw`) und `rheinland`.
 
-Ein Repeater mitten in Köln braucht `eifel` meist nicht, ein Repeater am Rand der Eifel braucht `ruhrgebiet` oder `niederrhein` meist nicht. Bei mehreren Repeatern lohnt es sich, die Liste für jeden Standort einzeln zu prüfen. Wer unsicher ist, fragt am besten kurz in der Community nach.
+Alles Weitere hängt vom Standort ab. Diese Fragen helfen dir bei der Auswahl:
+
+1. **Wo steht dein Repeater?** Nimm die Region vor Ort dazu, z. B. `bonn` oder `eifel`.
+2. **Wie weit reicht er wirklich?** Entscheidend ist, wen dein Repeater direkt und stabil erreicht. Ein Nachbar, der nur ab und zu mit schlechtem SNR auftaucht, ist kein guter Grund für eine weitere Region.
+3. **Welche Regionen nutzen deine Nachbarn?** Über mehrere Hops funktioniert die Weiterleitung nur, wenn auch die benachbarten Repeater die Region unterstützen. Direkt gehörte Nachbarn zeigt dir der Befehl `neighbors`. Ihre Regionen findest du, sofern bekannt, in [CoreScope](https://corescope.meshrheinland.de/).
+4. **Steht er an einer Grenze?** Wenn du eine Nachbarregion mitversorgst, nimm sie dazu, z. B. `de-rp` im südlichen Rheinland oder `drielande` im Dreiländereck.
+
+Ein Repeater mitten in Köln braucht `eifel` meist nicht, ein Repeater am Rand der Eifel meist weder `ruhrgebiet` noch `niederrhein`. Betreibst du mehrere Repeater, prüfe die Liste für jeden Standort einzeln. Wenn du unsicher bist, frag kurz in der Community nach.
 
 ### Beispiel: Alle Rheinland-Regionen anlegen
 
-Das Beispiel enthält alle Regionen der Übersicht. Übernimm daraus nur die Blöcke, die zu deinem Standort passen.
+Regionen werden über die CLI des Repeaters konfiguriert (USB, Seriell oder Remote via App). Das Beispiel enthält alle Regionen der Übersicht. Übernimm daraus nur die Blöcke, die zu deinem Standort passen. Die letzten drei Befehle (`region home`, `region default` und `region save`) gehören immer dazu.
 
 ```bash
 region put europe
