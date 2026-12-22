@@ -171,7 +171,7 @@ Byte  6-8:  Path (3 Node-Hashes à 1 Byte)
 Byte  9+:   Payload
 ```
 
-Das Path-Length-Byte enthält seit MeshCore 1.14 zwei Angaben: Bits 0–5 = Anzahl der Hops, Bits 6–7 = Hash-Größe minus 1. `0x03` bedeutet 3 Hops à 1 Byte (3 Path-Bytes), `0x43` 3 Hops à 2 Bytes (6 Path-Bytes).
+Das Path-Length-Byte enthält seit MeshCore 1.14 zwei Angaben: Bits 0–5 = Anzahl der Hops, Bits 6–7 = Hash-Größe minus 1. `0x03` bedeutet 3 Hops à 1 Byte (3 Path-Bytes), `0x43` 3 Hops à 2 Bytes (6 Path-Bytes). Ausnahme sind TRACE-Pakete: Dort enthält der Path keine Node-Hashes, sondern einen SNR-Wert (1 Byte) pro Hop.
 
 **Gesamtlänge in Bytes**: 6 + Path-Bytes + Payload-Länge
 

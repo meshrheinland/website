@@ -202,7 +202,7 @@ Wer die Hash-Größe festlegt, hängt vom Routing-Modus ab:
 Der Default der Firmware ist **1 Byte**. So stellst du auf 2 Bytes um:
 
 - **Companion**: App-Einstellung „Default Path Hash Size“
-- **Repeater** (nur für eigene FLOOD-Adverts): `set path.hash.mode 1`, in unserem [Repeater-Setup](repeater-setup.md) bereits enthalten
+- **Repeater** (nur für selbst initiierte FLOOD-Pakete, z. B. Adverts): `set path.hash.mode 1`, in unserem [Repeater-Setup](repeater-setup.md) bereits enthalten
 
 Der Path ist auf **64 Bytes** begrenzt, die Hop-Anzahl wird in 6 Bit gespeichert:
 
@@ -296,19 +296,19 @@ uint32_t delay = random(0, 5 * t);
 
 ## Prioritäten
 
-MeshCore vergibt **Prioritäten** bei der Weiterleitung:
+MeshCore vergibt **Prioritäten** bei der Weiterleitung. Je kleiner der Wert, desto früher wird das Paket gesendet. Bei FLOOD trägt sich der Repeater zuerst selbst in den Path ein und zählt dann die Hops:
 
 ```mermaid
 graph TB
     A[Empfangenes Paket] --> B{Routing-Modus?}
 
     B -->|DIRECT| C[Priorität 0<br/>HÖCHSTE]
-    B -->|FLOOD| D{Hop-Anzahl?}
+    B -->|FLOOD| D{Path beim Empfang?}
 
-    D -->|"Path=[]"| E[Priorität 0]
-    D -->|"Path=[0xA1]"| F[Priorität 1]
-    D -->|"Path=[0xA1,0xB2]"| G[Priorität 2]
-    D -->|"Path=[...]"| H[Priorität = Hop-Anzahl]
+    D -->|"Path=[]"| E[Priorität 1]
+    D -->|"Path=[0xA1]"| F[Priorität 2]
+    D -->|"Path=[0xA1,0xB2]"| G[Priorität 3]
+    D -->|"Path=[...]"| H[Priorität = Hop-Anzahl + 1]
 
     style C fill:#e3f2fd,stroke:#1976d2,stroke-width:3px
     style E fill:#e8f5e9,stroke:#388e3c,stroke-width:3px
@@ -319,13 +319,14 @@ graph TB
 
 **Regel:**
 ```cpp
-priority = path_len & 63  // bei FLOOD: Hop-Anzahl (ohne Hash-Größe)
+priority = path_len & 63  // bei FLOOD: Hop-Anzahl inkl. eigenem Eintrag (ohne Hash-Größe)
 priority = 0              // bei DIRECT
+priority = 5              // bei TRACE
 ```
 
 **Bedeutung:**
 - **Kürzere Pfade** = höhere Priorität (werden zuerst gesendet)
-- **DIRECT** = immer höchste Priorität
+- **DIRECT** = höchste Priorität (Ausnahme: TRACE-Pakete)
 - Verhindert, dass weit entfernte Repeater den Kanal blockieren
 
 ## Duplicate Detection
@@ -431,7 +432,7 @@ sequenceDiagram
 | **Path** | Wächst (jeder Hop hängt sich an) | Schrumpft (jeder Hop entfernt sich) |
 | **Weiterleitung** | Alle Repeater | Nur Hops im Path |
 | **TX Delay** | 0-500 ms (random, konfigurierbar)* | 0-300 ms (random, konfigurierbar)** |
-| **Priorität** | Hop-Anzahl | 0 (höchste) |
+| **Priorität** | Hop-Anzahl (inkl. eigenem Eintrag) | 0 (höchste), TRACE: 5 |
 | **Duplikate** | Viele (über verschiedene Wege) | Keine |
 | **Airtime** | Hoch | Niedrig |
 | **Anwendung** | Öffentliche Kanäle (immer) + erste private Nachricht | Folgende private Nachrichten |
