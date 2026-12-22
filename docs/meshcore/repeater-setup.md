@@ -39,7 +39,7 @@ set loop.detect minimal
 Nach allen Änderungen den Repeater neu starten: `reboot`
 :::
 
-Abschließend die Regionen konfigurieren: [Beispiel – alle Rheinland-Regionen anlegen](regionen#beispiel-alle-rheinland-regionen-anlegen)
+Abschließend die Regionen konfigurieren: [Welche Regionen passen zu meinem Repeater?](regionen#welche-regionen-passen-zu-meinem-repeater)
 
 ## Konfiguration über Web-Interface
 
