@@ -172,7 +172,7 @@ Bob empfängt!
 
 ## Repeater-IDs
 
-Jeder Repeater ist im Path durch ein **Präfix seines Public Keys** identifiziert. Seit MeshCore 1.14 kann dieses Präfix **1, 2 oder 3 Bytes** lang sein.
+Jeder Repeater ist im Path durch einen **Prefix seines Public Keys** identifiziert. Seit MeshCore 1.14 kann dieser Prefix **1, 2 oder 3 Bytes** lang sein.
 
 ### Herkunft der ID
 
@@ -185,11 +185,24 @@ Public Key:  FE 56 16 14 0E 71 B9 E0 1E 5D A7 51 03 F5 65 50 ...
 2-Byte-ID:   0xFE56
 ```
 
-Public Keys, die mit `0x00` oder `0xFF` beginnen, vermeidet die Firmware bei der Schlüsselerzeugung und lehnt sie beim Import (`set prv.key`) ab. Mit 1-Byte-IDs gibt es daher **254 mögliche IDs**, Kollisionen sind entsprechend häufig. Mit 2-Byte-IDs sind es 254 × 256 = **65.024**. Mehr dazu auf der Seite [Node-ID-Kollisionen vermeiden](node-id-kollisionen.md).
+Public Keys, die mit `0x00` oder `0xFF` beginnen, sind reserviert: Die Firmware vermeidet sie bei der Schlüsselerzeugung und lehnt sie beim Import (`set prv.key`) ab. Daraus ergibt sich:
+
+- **1-Byte-IDs**: 254 mögliche IDs, Kollisionen sind häufig
+- **2-Byte-IDs**: 254 × 256 = 65.024 mögliche IDs, Kollisionen sind selten
+
+Mehr dazu auf der Seite [Node-ID-Kollisionen vermeiden](node-id-kollisionen.md).
 
 ### Hash-Größe und maximale Hops
 
-Bei FLOOD legt der **Absender** die Hash-Größe fest (Companion: App-Einstellung „Default Path Hash Size“, Repeater für eigene FLOOD-Adverts: `set path.hash.mode`). Weiterleitende Repeater übernehmen diese Größe unabhängig von ihrer eigenen Einstellung. Bei DIRECT ergibt sie sich aus dem vorgegebenen Pfad. Die Firmware verwendet standardmäßig **1 Byte**, unser [Repeater-Setup](repeater-setup.md) stellt mit `set path.hash.mode 1` auf 2 Bytes um.
+Wer die Hash-Größe festlegt, hängt vom Routing-Modus ab:
+
+- **FLOOD**: Der Absender bestimmt die Größe. Weiterleitende Repeater übernehmen sie, unabhängig von ihrer eigenen Einstellung.
+- **DIRECT**: Die Größe ergibt sich aus dem vorgegebenen Pfad.
+
+Der Default der Firmware ist **1 Byte**. So stellst du auf 2 Bytes um:
+
+- **Companion**: App-Einstellung „Default Path Hash Size“
+- **Repeater** (nur für eigene FLOOD-Adverts): `set path.hash.mode 1`, in unserem [Repeater-Setup](repeater-setup.md) bereits enthalten
 
 Der Path ist auf **64 Bytes** begrenzt, die Hop-Anzahl wird in 6 Bit gespeichert:
 
@@ -199,7 +212,7 @@ Der Path ist auf **64 Bytes** begrenzt, die Hop-Anzahl wird in 6 Bit gespeichert
 | 2 Bytes | 32 | 64 Bytes |
 | 3 Bytes | 21 | 63 Bytes |
 
-Je nach Größe kosten IDs gegenüber 1-Byte-IDs ein oder zwei zusätzliche Bytes pro Hop und damit gegebenenfalls mehr Airtime, verringern aber Kollisionen deutlich.
+Längere IDs kosten ein oder zwei zusätzliche Bytes pro Hop und damit etwas mehr Airtime, verringern aber Kollisionen deutlich.
 
 ### Verhalten bei Kollisionen
 

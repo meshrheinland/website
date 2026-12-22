@@ -8,7 +8,7 @@ Vor 1.14 wurde nur das **erste Byte** des Public Keys als Node-ID verwendet – 
 
 Ab Version 1.14 können **2-Byte-IDs** für das Routing genutzt werden. Das ergibt über 65.000 mögliche Kombinationen. Bei Verwendung von 2- oder 3-Byte-IDs sind Kollisionen auf dem ersten Byte allein damit kein kritisches Problem mehr.
 
-Der Default der Firmware ist allerdings weiterhin **1 Byte**. Bei FLOOD bestimmt der Absender die Größe: Companions über die App-Einstellung „Default Path Hash Size“, Repeater für ihre eigenen FLOOD-Adverts über `set path.hash.mode 1` (siehe [Repeater-Setup](repeater-setup.md)). Weiterleitende Repeater übernehmen die Größe des Pakets.
+Der Default der Firmware ist allerdings weiterhin **1 Byte**. Wie du auf 2 Bytes umstellst, steht unter [Hash-Größe und maximale Hops](routing.md#hash-größe-und-maximale-hops).
 
 **Was bleibt relevant:** In unmittelbarer Funkreichweite sollten keine zwei Repeater dieselbe **2-Byte-Node-ID** haben, da Routing-Pfade über diesen Prefix gespeichert werden.
 
@@ -53,7 +53,7 @@ Der neue Key wird erst nach einem Neustart aktiv.
 
 **Sind Kollisionen bei Companion-Nodes auch ein Problem?**
 
-Nein. Bei der üblichen Companion-Konfiguration im Mesh Rheinland leiten Companions keine Pakete weiter und erscheinen daher nicht als Zwischenstationen im Routing-Pfad. Kollisionen sind daher vor allem bei Repeatern relevant.
+Nein. Companions leiten in der üblichen Konfiguration keine Pakete weiter und tauchen deshalb nicht im Routing-Pfad auf. Relevant sind Kollisionen vor allem bei Repeatern.
 
 **Kann ich die ID nach dem Flashen noch ändern?**
 
