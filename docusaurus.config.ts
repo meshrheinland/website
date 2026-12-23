@@ -97,7 +97,7 @@ const config: Config = {
   },
 
   themeConfig: {
-    image: 'img/social-card.jpg',
+    image: 'img/mesh-rheinland-social-card.jpg',
     colorMode: {
       respectPrefersColorScheme: true,
     },
