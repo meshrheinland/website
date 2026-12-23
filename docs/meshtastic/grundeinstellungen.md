@@ -58,9 +58,9 @@ Je nach Einsatzzweck wählst du eine passende Rolle für dein Gerät:
 
 - **Client:** Standard für mobile Nutzung
 - **Router:** Für stationäre Knoten mit guter Position
-- **Client+Router:** Kombination aus beidem
+- **Client Mute:** Für mehrere Geräte am selben Standort, leitet keine fremden Nachrichten weiter
 
-Mehr dazu: [Geräte‑Rollen (Router/Client/etc.)](https://meshtastic.org/docs/configuration/radio/device/)
+Mehr dazu: [Geräterollen](geraeterollen)
 
 ## Empfohlene Node‑Einstellungen
 
