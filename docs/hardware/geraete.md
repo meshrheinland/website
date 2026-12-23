@@ -68,7 +68,7 @@ Günstigster Einstieg mit vollem Funktionsumfang. Einer der meistgenutzten Nodes
 |---|---|
 | Preis | ~25–30 € |
 | MCU | Espressif ESP32-S3 |
-| LoRa | SX1262 + PA, 868 MHz (EU), bis zu 27 dBm Sendeleistung |
+| LoRa | SX1262 + PA, 868 MHz (EU), bis zu 28 dBm Sendeleistung |
 | Konnektivität | WiFi 2.4 GHz + Bluetooth 5.0 |
 | Display | 0.96" OLED |
 | Akku | Li-Po Anschluss, kein Akku im Lieferumfang |
