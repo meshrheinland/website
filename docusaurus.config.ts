@@ -64,6 +64,22 @@ const config: Config = {
       {
         redirects: [
           {
+            from: '/meshtastic',
+            to: '/meshtastic/intro',
+          },
+          {
+            from: '/meshcore',
+            to: '/meshcore/intro',
+          },
+          {
+            from: '/hardware',
+            to: '/hardware/intro',
+          },
+          {
+            from: '/notfunk',
+            to: '/notfunk/naechste-uebung',
+          },
+          {
             from: '/meshcore/packet-structure',
             to: '/meshcore/paketstruktur',
           },
