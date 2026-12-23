@@ -5,7 +5,7 @@ description: Firmware-Update per Bluetooth (OTA/DFU) für nRF52-basierte MeshCor
 # OTA-Update (nRF52)
 
 :::warning[Nur für nRF52-basierte Geräte]
-Diese Anleitung gilt ausschließlich für Boards mit einem **nRF52**-Chip, z. B. RAK WisBlock oder Xiao nRF52840. ESP32-basierte Geräte (Heltec V3, TTGO etc.) werden anders aktualisiert – dort genügt der Web-Flasher mit aktivierter „Erase device"-Checkbox.
+Diese Anleitung gilt ausschließlich für Boards mit einem **nRF52**-Chip, z. B. RAK WisBlock oder Xiao nRF52840. ESP32-basierte Geräte (Heltec V3/V4, TTGO etc.) werden anders aktualisiert, siehe [Update bei ESP32-Geräten](firmware-flashen#update-bei-esp32-geräten).
 :::
 
 Repeater auf Dächern oder anderen schwer zugänglichen Standorten lassen sich per Bluetooth aktualisieren, ohne das Gerät physisch anfassen zu müssen. Voraussetzung ist ein einmalig installierter Spezial-Bootloader.
@@ -26,7 +26,7 @@ Alternativ: Board per doppeltem Tastendruck in den Bootloader-Modus bringen und 
 
 ## Schritt 2: DFU-Paket herunterladen
 
-Das DFU-Paket (`.zip`) für das jeweilige Board und die gewünschte Firmware-Variante (Companion BLE / Repeater) von [flasher.meshcore.io](https://flasher.meshcore.io) herunterladen. Die Datei auf dem Smartphone speichern, da sie im nächsten Schritt direkt aus der App heraus benötigt wird.
+Das DFU-Paket (`.zip`) für das jeweilige Board und dieselbe Firmware-Variante wie bisher (in der Regel **Repeater**) von [flasher.meshcore.io](https://flasher.meshcore.io) herunterladen. Die Datei auf dem Smartphone speichern, da sie im nächsten Schritt direkt aus der App heraus benötigt wird.
 
 ## Schritt 3: OTA-Modus am Repeater aktivieren
 
@@ -37,7 +37,7 @@ Der OTA-Modus wird per Remote-Admin aus der App aktiviert:
 3. `start ota` eingeben und absenden
 4. Der Repeater antwortet mit `OK - mac: C0:A6:F0:8D:66:A5` (MAC-Adresse des jeweiligen Geräts)
 
-Die angezeigte MAC-Adresse ist die Bluetooth-Adresse des Repeaters im DFU-Modus – sie wird im nächsten Schritt zur Geräteauswahl benötigt. Erfolgt kein Upload innerhalb des Timeouts, bootet das Gerät automatisch neu und die bestehende Firmware bleibt erhalten.
+Die angezeigte MAC-Adresse ist die Bluetooth-Adresse des Repeaters im DFU-Modus – sie wird im nächsten Schritt zur Geräteauswahl benötigt. Solange kein Upload startet, bleibt die bestehende Firmware erhalten. Mit `reboot` beendest du den OTA-Modus wieder.
 
 :::warning[Reihenfolge beachten]
 Der Befehl lautet `start ota` – nicht `ota start`. Letzteres wird mit `Unknown command` quittiert.
@@ -79,6 +79,6 @@ Die Paketanzahl steuert, wie viele Datenpakete ohne Bestätigung übertragen wer
 
 ## Troubleshooting: Repeater nach „Completed" nicht erreichbar
 
-In seltenen Fällen meldet die App „Completed", der Repeater ist danach aber trotzdem nicht mehr über MeshCore erreichbar. In diesem Fall ist er oft noch als Bluetooth-Gerät sichtbar – manchmal unter einem leicht abweichenden Namen (z. B. `PROM_DFU`) und mit einer leicht abweichenden MAC-Adresse.
+In seltenen Fällen meldet die App „Completed", der Repeater ist danach aber trotzdem nicht mehr über MeshCore erreichbar. In diesem Fall ist er oft noch als Bluetooth-Gerät sichtbar – manchmal unter einem abweichenden Namen (z. B. `4631_DFU` oder `PROM_DFU`) und mit einer leicht abweichenden MAC-Adresse.
 
-Den Flashvorgang in diesem Fall einfach von Schritt 3 an erneut durchführen. In der Regel klappt es beim zweiten Versuch.
+Erscheint er mit einem solchen DFU-Namen, wartet der Bootloader bereits auf eine Firmware. `start ota` (Schritt 3) ist dann weder möglich noch nötig: Wähle dieses Gerät direkt in der DFU-App aus und übertrage das Paket aus Schritt 2 erneut. In der Regel klappt es beim zweiten Versuch.
