@@ -5,7 +5,7 @@ description: Firmware-Update per Bluetooth (OTA/DFU) für nRF52-basierte MeshCor
 # OTA-Update (nRF52)
 
 :::warning[Nur für nRF52-basierte Geräte]
-Diese Anleitung gilt ausschließlich für Boards mit einem **nRF52**-Chip, z. B. RAK WisBlock oder Xiao nRF52840. ESP32-basierte Geräte (Heltec V3/V4, TTGO etc.) werden anders aktualisiert, siehe [Update bei ESP32-Geräten](firmware-flashen#update-bei-esp32-geräten).
+Diese Anleitung gilt ausschließlich für Boards mit einem **nRF52**-Chip, z. B. RAK WisBlock oder Xiao nRF52840. ESP32-basierte Geräte (Heltec V3/V4, TTGO etc.) werden anders aktualisiert, siehe [Firmware-Update (ESP32)](firmware-flashen#firmware-update-esp32).
 :::
 
 Repeater auf Dächern oder anderen schwer zugänglichen Standorten lassen sich per Bluetooth aktualisieren, ohne das Gerät physisch anfassen zu müssen. Voraussetzung ist ein einmalig installierter Spezial-Bootloader.
