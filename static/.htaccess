@@ -1,2 +1,11 @@
 # Serve the custom 404 page instead of the Apache default
 ErrorDocument 404 /404.html
+
+# Redirect page URLs with a trailing slash to the URL without it
+# (e.g. /meshcore/intro/ -> /meshcore/intro)
+# MultiViews may append ".html" before this rule runs, so the extension is optional
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{DOCUMENT_ROOT}/$1.html -f
+  RewriteRule ^(.+?)(?:\.html)?/$ /$1 [R=301,L]
+</IfModule>
