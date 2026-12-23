@@ -1,7 +1,7 @@
-import React from 'react';
+import React, {type ReactNode} from 'react';
 import CookieConsent from 'react-cookie-consent';
 
-export default function Root({children}) {
+export default function Root({children}: {children: ReactNode}) {
   return (
     <>
       {children}
