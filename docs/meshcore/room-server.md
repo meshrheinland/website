@@ -31,7 +31,7 @@ set lon 7.11093
 # Admin-Passwort setzen (max. 15 Zeichen, ohne Umlaute)
 password MeinGeheimnis
 
-# Passwort für den Beitritt (Standard: hello)
+# Passwort für Beitritt (Standard: hello, leer = kein Passwort)
 set guest.password hello
 
 set radio 869.618,62.5,8,8
@@ -46,23 +46,27 @@ reboot
 ```
 
 :::danger[Admin-Passwort prüfen]
-Eine frühere Version dieser Seite hat die beiden Passwörter verwechselt. Falls du deinen Room Server danach eingerichtet hast, kann das Admin-Passwort `hello` oder noch der Firmware-Standard `password` sein. Ein Firmware-Update ändert daran nichts. Wer sich mit diesem Passwort angemeldet hat, hat Admin-Rechte bekommen, auch ohne es zu wissen.
+Eine frühere Version dieser Seite hat die beiden Passwörter verwechselt. Falls du deinen Room Server danach eingerichtet hast, kann das Admin-Passwort `hello` oder noch der Firmware-Standard `password` sein. Ein Firmware-Update ändert daran nichts. Wer sich mit diesem Passwort angemeldet hat, hat dabei unbemerkt Admin-Rechte erhalten.
 
-So sicherst du ihn an der seriellen Konsole ab:
-
-1. Setze mit `password <neues Passwort>` ein eigenes Admin-Passwort. Es muss sich vom Beitrittspasswort unterscheiden.
-2. Prüfe mit `get acl`, wer Admin-Rechte hat. Admin-Einträge beginnen normalerweise mit `03` (allgemein: zweite Ziffer `3`, `7`, `B` oder `F`). Diese Rechte bleiben auch nach einer Passwortänderung bestehen.
-3. Entferne mit `setperm <Public Key> 0` alle Einträge, die keine Admin-Rechte haben sollen, auch die bekannter Teilnehmer. Sie können danach normal mit dem Beitrittspasswort beitreten.
-4. Warte nach der letzten Änderung mindestens 5 Sekunden, sonst wird sie nicht gespeichert. Starte den Room Server dann mit `reboot` neu.
-5. Melde dich mit dem neuen Admin-Passwort an und prüfe mit `get acl` noch einmal, ob nur berechtigte Admins eingetragen sind.
+Wie du das behebst, steht unter [Bestehenden Room Server absichern](#bestehenden-room-server-absichern).
 :::
 
-### Room Server als Repeater betreiben
+### Bestehenden Room Server absichern
 
-Ein Room Server leitet standardmäßig **keine** Pakete weiter – er empfängt und verteilt nur eigene Nachrichten. Den früheren Befehl `set repeat on` lehnt die Firmware inzwischen ab (`ERR - repeat now deprecated`, geprüft mit v1.18.0 und v1.19.0).
+So sicherst du deinen Room Server über die serielle Konsole ab:
 
-:::info[Warum nicht?]
-Gegen den Betrieb als Repeater spricht ohnehin einiges:
+1. Setze mit `password <neues Passwort>` ein eigenes Admin-Passwort. Es muss sich vom Beitrittspasswort unterscheiden.
+2. Prüfe mit `get acl`, wer Admin-Rechte hat. Admin-Einträge beginnen normalerweise mit `03`. Diese Rechte bleiben auch nach einer Passwortänderung bestehen.
+3. Entferne mit `setperm <Public Key> 0` alle Einträge, die keine Admin-Rechte haben sollen, auch die bekannter Teilnehmer. Sie können danach normal mit dem Beitrittspasswort beitreten.
+4. Warte nach der letzten Änderung mindestens 5 Sekunden, sonst wird sie nicht gespeichert. Starte den Room Server dann mit `reboot` neu.
+5. Melde dich in der App mit dem neuen Admin-Passwort an. Prüfe danach über die serielle Konsole mit `get acl`, ob nur berechtigte Admins eingetragen sind.
+
+### Kein Betrieb als Repeater
+
+Ein Room Server leitet standardmäßig **keine** Pakete weiter – er empfängt und verteilt nur eigene Nachrichten. Der Befehl `set repeat on` wird von aktueller Firmware nicht mehr unterstützt (`ERR - repeat now deprecated`).
+
+:::info[Gründe gegen den Repeater-Betrieb]
+Auch unabhängig davon ist der Betrieb als Repeater nicht sinnvoll:
 
 - **Airtime**: Ein Room Server erzeugt durch Nachrichtenverteilung bereits hohes TX-Volumen. Die 10 % Duty-Cycle-Grenze reicht kaum für beide Aufgaben.
 - **Sichtbarkeit**: Room Server tauchen in Nachrichtenpfaden nicht mit Namen auf – eine Einschränkung der Companion-App.
