@@ -10,7 +10,7 @@ const editBranch = process.env.EDIT_BRANCH || 'main';
 const config: Config = {
   title: 'Mesh Rheinland',
   tagline: 'Meshtastic und MeshCore Community im Rheinland',
-  favicon: 'img/favicon.ico',
+  favicon: 'img/mesh-rheinland-favicon.ico',
 
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
@@ -105,7 +105,7 @@ const config: Config = {
       title: 'Mesh Rheinland',
       logo: {
         alt: 'Mesh Rheinland Logo',
-        src: 'img/logo.svg',
+        src: 'img/mesh-rheinland-logo.svg',
       },
       items: [
         {
