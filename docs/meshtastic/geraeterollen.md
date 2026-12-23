@@ -16,7 +16,7 @@ Die Rolle bestimmt, wie ein Node im Mesh agiert – ob er Nachrichten routet, Te
 | **CLIENT_BASE** | Bevorzugtes Rebroadcasting für/von favorisierte Nodes | Dachantenne mit definierten Favoriten |
 | **ROUTER** | Rebroadcastet jede Nachricht zuverlässig, reduzierte Telemetrie | Feste Infrastrukturknoten |
 | **ROUTER\_LATE** | Wie ROUTER, aber mit spätem Zeitslot | Isolierte Mesh-Segmente ohne direkten Router-Sichtbereich |
-| **REPEATER** | Wie ROUTER, komplett unsichtbar (kein Remote-Admin möglich) | Unsichtbare Reichweitenerweiterung |
+| **REPEATER** (veraltet) | Wie ROUTER, komplett unsichtbar (kein Remote-Admin möglich) | Unsichtbare Reichweitenerweiterung |
 | **SENSOR** | Priorisierte Telemetrieübertragung | Wetter-/Umweltsensoren |
 | **TRACKER** | Priorisierte GPS-Positionsübertragung | Mobile Einsätze, Asset-Tracking |
 | **LOST\_AND\_FOUND** | Sendet Standort regelmäßig als Nachricht | Verlorene Geräte wiederfinden |
@@ -76,7 +76,7 @@ Zu viele Router oder Repeater in unmittelbarer Nähe verursachen Funkkollisionen
 :::
 
 - Starte mit **CLIENT** – das passt für die meisten Fälle
-- **ROUTER** und **REPEATER** nur an Standorten mit echter Infrastrukturrolle (Höhe, Reichweite, Dauerbetrieb)
+- **ROUTER** nur an Standorten mit echter Infrastrukturrolle (Höhe, Reichweite, Dauerbetrieb)
 - **CLIENT\_MUTE** wenn mehrere Geräte am selben Standort betrieben werden
 
 Fragen zur Rollenwahl? Frag in der [WhatsApp-Community](https://chat.whatsapp.com/KA9PjvctofoGZnTIKB8oRw).
