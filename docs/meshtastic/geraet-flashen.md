@@ -31,7 +31,7 @@ Verbinde das Gerät per USB mit deinem Computer und öffne im Browser den [Mesht
 :::info[Hinweis]
 Am unteren Rand der Seite findest du hilfreiche Links, unter anderem zu den Spracheinstellungen.
 
-Nach dem Flashen startet das Gerät einmal neu. Warte einige Sekunden, bis es im Web‑Client erscheint. Möchtest du stattdessen mit der App oder dem CLI fortfahren, folge der entsprechenden Anleitung weiter unten.
+Nach dem Flashen startet das Gerät einmal neu. Warte einige Sekunden, bis es im Web‑Client erscheint. Die Einrichtung per App oder Web‑Client beschreibt die Seite [Grundeinstellungen](grundeinstellungen), für die CLI gibt es die Anleitung [Python CLI](python-cli).
 :::
 
 ## Nächster Schritt
