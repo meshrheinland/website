@@ -51,12 +51,42 @@ Wer vorher Meshtastic auf einem **nRF52-Gerät** betrieben hat, sollte vor dem e
 
 **Ablauf:**
 
-1. Öffne [flasher.meshcore.io](https://flasher.meshcore.io) und wähle dein Gerät aus
-2. Klicke auf **Flash Erase** – der Flasher löscht den Speicher direkt
-3. Danach MeshCore wie oben per Web-Flasher installieren
+1. Öffne [flasher.meshcore.io](https://flasher.meshcore.io) und wähle dein Gerät und die Firmware-Variante aus
+2. Klicke auf **Enter DFU mode**, falls du den Bootloader-Modus nicht schon per Reset-Taste aktiviert hast
+3. Klicke auf **Erase Flash** und warte, bis der Speicher gelöscht ist
+4. Danach MeshCore wie oben per Web-Flasher installieren
 
 :::warning[Nur bei nRF52 nötig]
-Bei ESP32-basierten Geräten (Heltec V3, TTGO etc.) gibt es im Web-Flasher eine Checkbox **„Erase device"**. Sie löscht gespeicherte Konfigurationen und entspricht einem Factory Reset – bei einem Firmware-Wechsel empfehlenswert, aber kein eigener Schritt davor nötig.
+Bei ESP32-basierten Geräten (Heltec V3, TTGO etc.) gibt es im Web-Flasher eine Checkbox **„Erase device"**. Sie entspricht einem Factory Reset. Aktiviere sie beim Umstieg von Meshtastic auf MeshCore, ein eigener Schritt davor ist nicht nötig. Bei einem normalen MeshCore-Update bleibt sie **aus**.
+:::
+
+## Schlüssel vor dem Update sichern
+
+Bei Repeatern und Room Servern kannst du die Identität vor dem Update über die serielle Konsole auslesen:
+
+```bash
+get prv.key
+```
+
+Mit `set prv.key <Schlüssel>` und anschließendem `reboot` stellst du sie wieder her. Wer diesen Schlüssel kennt, kann sich als dein Node ausgeben. Teile ihn deshalb nie in Chats oder Screenshots.
+
+## Firmware-Update (ESP32)
+
+:::danger[„Erase device" beim Update nicht aktivieren]
+Die Checkbox löscht auch den privaten Schlüssel. Dein Node erzeugt dann eine neue Identität und hat in der Regel auch eine andere ID. Einstellungen und Regionen gehen ebenfalls verloren.
+:::
+
+**Per USB:** Im [Web-Flasher](https://flasher.meshcore.io) dieselbe Firmware-Variante auswählen und ohne „Erase device" flashen.
+
+**Per WLAN (Repeater und Room Server):** Das geht bei vielen Boards auch ohne USB-Kabel, du musst aber in WLAN-Reichweite des Geräts sein. Unterstützt dein Board das nicht, antwortet es auf `start ota` mit `Error`.
+
+1. Im Web-Flasher die Firmware-Datei (`.bin`) **ohne** `merged` im Namen für dein Board und deine Variante herunterladen
+2. In der App als Admin anmelden und in der **Command Line** `start ota` eingeben
+3. Mit dem offenen WLAN `MeshCore-OTA` verbinden
+4. Die Adresse aus der Antwort öffnen (normalerweise `http://192.168.4.1/update`) und die Datei hochladen
+
+:::warning[Offenes WLAN]
+Das WLAN und die Upload-Seite sind nicht durch ein Passwort geschützt. Starte den OTA-Modus nur, wenn du direkt danach aktualisierst. Nach erfolgreichem Upload startet das Gerät automatisch neu. Ohne Upload beendest du den Modus mit `reboot`.
 :::
 
 ## Firmware-Update via OTA (nRF52)
