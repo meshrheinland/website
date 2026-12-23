@@ -31,7 +31,7 @@ set lon 7.11093
 # Admin-Passwort setzen (max. 15 Zeichen, ohne Umlaute)
 password MeinGeheimnis
 
-# Passwort für Beitritt (Standard: hello, leer = kein Passwort)
+# Passwort für Beitritt (Standard: hello)
 set guest.password hello
 
 set radio 869.618,62.5,8,8
