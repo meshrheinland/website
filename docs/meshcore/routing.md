@@ -403,9 +403,9 @@ sequenceDiagram
     Note over A: Automatisch: reciprocal PATH<br/>per DIRECT
     A->>R1: PATH Path=[0xA1], t=180ms<br/>Payload:[0xA1]<br/>DIRECT
 
-    Note over R1: Ich bin 0xA1<br/>→ Entferne mich<br/>Delay=0ms (DIRECT)
+    Note over R1: Ich bin 0xA1<br/>→ Entferne mich<br/>TX Delay ~30ms (DIRECT)
 
-    R1->>B: PATH Path=[]<br/>Payload:[0xA1], t=180ms
+    R1->>B: PATH Path=[]<br/>Payload:[0xA1], t=210ms
 
     Note over B: ✓ Path bestätigt
 
@@ -414,14 +414,14 @@ sequenceDiagram
     Note over A: Zweite Nachricht<br/>DIRECT Mode
     A->>R1: TXT_MSG Path=[0xA1], t=500ms<br/>DIRECT
 
-    Note over R1: Delay=0ms (DIRECT)
-    R1->>B: TXT_MSG Path=[], t=500ms
+    Note over R1: TX Delay ~30ms (DIRECT)
+    R1->>B: TXT_MSG Path=[], t=530ms
 
     Note over B: ACK per DIRECT
-    B->>R1: ACK Path=[0xA1], t=500ms
+    B->>R1: ACK Path=[0xA1], t=530ms
 
-    Note over R1: Delay=0ms (DIRECT)
-    R1->>A: ACK Path=[], t=500ms
+    Note over R1: TX Delay ~30ms (DIRECT)
+    R1->>A: ACK Path=[], t=560ms
 ```
 
 ## Zusammenfassung
@@ -450,7 +450,7 @@ sequenceDiagram
 **Private Nachrichten:**
 - Erste Nachricht: FLOOD (beide Richtungen lernen)
 - Folgende Nachrichten: DIRECT (effizient)
-- Nach ~180ms: Beide Pfade gelernt, DIRECT-Kommunikation möglich (bei guten Signalen)
+- Nach ~210ms: Beide Pfade gelernt, DIRECT-Kommunikation möglich (bei guten Signalen)
 
 **Allgemein:**
 - Repeater ignorieren Duplikate automatisch
