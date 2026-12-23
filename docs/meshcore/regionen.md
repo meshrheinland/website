@@ -187,7 +187,8 @@ region save
 Nach jeder Änderung an Regionen muss `region save` ausgeführt werden, damit die Konfiguration nach einem Neustart erhalten bleibt.
 :::
 
-:::tip[Regionen sind in Exports nicht enthalten und werden entsprechend bei einem eventuellen Config Export / Node Flash / Config Import nicht wieder hergestellt. Sichert euch am Besten mit `regions` eure Einstellungen eures Repeaters.]
+:::warning[Regionen separat sichern]
+Regionen sind im Config-Export nicht enthalten und werden nach einem Flash mit anschließendem Config-Import nicht wiederhergestellt. Notiere dir vorher die Ausgabe des Befehls `region`, um sie danach neu anlegen zu können.
 :::
 
 ### Technische Anforderungen
