@@ -35,6 +35,7 @@ In der Mesh Rheinland Community verwenden wir derzeit folgende Regionen:
 - `de-mitte` – Hessen, Thüringen, Sachsen-Anhalt, Nordrhein-Westfalen, Niedersachsen, Bayern, Sachsen
 - `de-west` – Hessen, Niedersachsen, Bremen, Nordrhein-Westfalen, Rheinland-Pfalz, Saarland
 - `de-nw` – Nordrhein-Westfalen
+- `de-rp` – Rheinland-Pfalz
 - `rheinland` – Rheinland
 - `bonn` – Bonn
 - `eifel` – Eifel
