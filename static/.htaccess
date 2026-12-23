@@ -1,0 +1,2 @@
+# Serve the custom 404 page instead of the Apache default
+ErrorDocument 404 /404.html
