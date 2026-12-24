@@ -182,7 +182,7 @@ region save
 
 - `region put <name>` – Fügt eine Region zur Liste hinzu
 - `region allowf <name>` – Erlaubt Flood-Weiterleitung für diese Region
-- `set flood.max.unscoped 2` – Leitet Flood-Pakete ohne Scope nur weiter, wenn sie höchstens einen Hop hinter sich haben. Ab Werk steht die Grenze auf `64`. In dicht versorgten Gegenden kannst du auch `1` ausprobieren, dann leitet dein Repeater nur weiter, was er direkt vom Absender hört
+- `set flood.max.unscoped 2` – Leitet Flood-Pakete ohne Scope nur weiter, wenn sie höchstens einen Hop hinter sich haben. Der Default der Firmware ist `64`. In dicht versorgten Gegenden kannst du auch `1` ausprobieren, dann leitet dein Repeater nur weiter, was er direkt vom Absender hört
 - `region remove <name>` – Entfernt die Region mit genau diesem Namen (danach `region save` nicht vergessen)
 - `region save` – Speichert die Konfiguration dauerhaft
 - `region default <name>` - gibt den Adverts des Repeaters auch den Scope
@@ -193,7 +193,7 @@ Nach jeder Änderung an Regionen muss `region save` ausgeführt werden, damit di
 :::
 
 :::info[Bisher `region denyf *` gesetzt?]
-Damit sperrt dein Repeater Flood-Pakete ohne Scope komplett, und `flood.max.unscoped` hat keine Wirkung. Auch direkt empfangene Pakete ohne Scope leitet er dann nicht weiter, das trifft vor allem neue Nutzer. Empfohlen ist deshalb die Hop-Grenze. So stellst du um:
+Damit sperrt dein Repeater Flood-Pakete ohne Scope komplett, und `flood.max.unscoped` hat keine Wirkung. Auch direkt empfangene Pakete leitet er dann nicht weiter. Das trifft vor allem neue Nutzer, die noch keinen Scope gesetzt haben. Wir empfehlen deshalb die Hop-Grenze. Dafür brauchst du mindestens Firmware v1.16.0, **aktualisiere also bei Bedarf zuerst**. So stellst du um:
 
 ```bash
 set flood.max.unscoped 2

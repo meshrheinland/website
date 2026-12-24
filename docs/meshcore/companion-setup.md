@@ -57,7 +57,7 @@ Am einfachsten: Wähle das Preset **EU/UK (Narrow)** in den Radio-Einstellungen.
 
 ### Region Scope
 
-Ein Region Scope begrenzt die Weiterleitung deiner Nachrichten auf Repeater, die diese Region kennen. Seit dem 24.04.2026 transportieren viele Repeater im Mesh Rheinland keinen ungescopten Verkehr mehr, andere leiten ihn nur über wenige Hops weiter. Nachrichten ohne Scope kommen deshalb oft nur lokal oder gar nicht an. Setze daher immer einen Default Scope.
+Ein Region Scope begrenzt die Weiterleitung deiner Nachrichten auf Repeater, die diese Region kennen. Seit dem 24.04.2026 transportieren viele Repeater im Mesh Rheinland keinen ungescopten Verkehr mehr, andere leiten ihn nur über wenige Hops weiter. Nachrichten ohne Scope kommen deshalb oft nur lokal oder gar nicht an. Setze daher immer einen **Default Region Scope**.
 
 Öffne in der App: **Einstellungen → Experimentelle Einstellungen**
 
