@@ -124,7 +124,7 @@ Ein Repeater mitten in Köln braucht `eifel` meist nicht, ein Repeater am Rand d
 
 ### Beispiel: Alle Rheinland-Regionen anlegen
 
-Regionen werden über die CLI des Repeaters konfiguriert (USB, Seriell oder Remote via App). Das Beispiel enthält alle Regionen der Übersicht. Übernimm daraus nur die Blöcke, die zu deinem Standort passen. Die letzten drei Befehle (`region home`, `region default` und `region save`) gehören immer dazu.
+Regionen werden über die CLI des Repeaters konfiguriert (USB, Seriell oder Remote via App). Das Beispiel enthält alle Regionen der Übersicht. Übernimm daraus nur die Blöcke, die zu deinem Standort passen. Die letzten vier Befehle (`set flood.max.unscoped 2`, `region home`, `region default` und `region save`) gehören immer dazu.
 
 ```bash
 region put europe
@@ -144,6 +144,9 @@ region allowf de-west
 
 region put de-nw
 region allowf de-nw
+
+region put de-rp
+region allowf de-rp
 
 region put rheinland
 region allowf rheinland
@@ -169,6 +172,9 @@ region allowf niederrhein
 region put drielande
 region allowf drielande
 
+# Flood-Pakete ohne Scope nur lokal weiterleiten (ab v1.16.0)
+set flood.max.unscoped 2
+
 region home de-nw
 region default de
 
@@ -179,6 +185,7 @@ region save
 
 - `region put <name>` – Fügt eine Region zur Liste hinzu
 - `region allowf <name>` – Erlaubt Flood-Weiterleitung für diese Region
+- `set flood.max.unscoped 2` – Leitet Flood-Pakete ohne Scope nur weiter, wenn sie höchstens einen Hop hinter sich haben. Der Default der Firmware ist `64`. In dicht versorgten Gegenden kannst du auch `1` ausprobieren, dann leitet dein Repeater nur weiter, was er direkt vom Absender hört
 - `region remove <name>` – Entfernt die Region mit genau diesem Namen (danach `region save` nicht vergessen)
 - `region save` – Speichert die Konfiguration dauerhaft
 - `region default <name>` - gibt den Adverts des Repeaters auch den Scope
@@ -186,6 +193,16 @@ region save
 
 :::tip[Region-Verwaltung]
 Nach jeder Änderung an Regionen muss `region save` ausgeführt werden, damit die Konfiguration nach einem Neustart erhalten bleibt.
+:::
+
+:::info[Bisher `region denyf *` gesetzt?]
+Damit sperrt dein Repeater Flood-Pakete ohne Scope komplett, und `flood.max.unscoped` hat keine Wirkung. Auch direkt empfangene Pakete leitet er dann nicht weiter. Das trifft vor allem neue Nutzer, die noch keinen Scope gesetzt haben. Wir empfehlen deshalb die Hop-Grenze. Dafür brauchst du mindestens Firmware v1.16.0, **aktualisiere also bei Bedarf zuerst**. So stellst du um:
+
+```bash
+set flood.max.unscoped 2
+region allowf *
+region save
+```
 :::
 
 :::warning[Regionen separat sichern]
