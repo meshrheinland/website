@@ -6,7 +6,7 @@ description: Companion-Firmware flashen, Node einrichten und erste Verbindung in
 # Companion-Setup
 
 :::warning[Wichtige Änderung seit dem 24.04.2026]
-Die Repeater im Mesh Rheinland transportieren keinen ungescopten Verkehr mehr. Aktualisiere deine Firmware auf die neueste Version und stelle sicher, dass du einen **Default Region Scope** gesetzt hast – sonst werden deine Nachrichten nicht weitergetragen.
+Viele Repeater im Mesh Rheinland transportieren ungescopten Verkehr gar nicht mehr oder nur noch über wenige Hops. Aktualisiere deine Firmware auf die neueste Version und stelle sicher, dass du einen **Default Region Scope** gesetzt hast – sonst kommen deine Nachrichten oft nicht weit.
 :::
 
 ## TL;DR
@@ -57,7 +57,7 @@ Am einfachsten: Wähle das Preset **EU/UK (Narrow)** in den Radio-Einstellungen.
 
 ### Region Scope
 
-Ein Region Scope begrenzt die Weiterleitung deiner Nachrichten auf Repeater, die diese Region kennen. Seit dem 24.04.2026 transportieren die Repeater im Mesh Rheinland keinen ungescopten Verkehr mehr – Nachrichten ohne Scope werden schlicht ignoriert. Das Setzen eines Default Scopes ist daher kein optionaler Schritt, sondern Voraussetzung für die Teilnahme am Netz.
+Ein Region Scope begrenzt die Weiterleitung deiner Nachrichten auf Repeater, die diese Region kennen. Seit dem 24.04.2026 transportieren viele Repeater im Mesh Rheinland keinen ungescopten Verkehr mehr, andere leiten ihn nur über wenige Hops weiter. Nachrichten ohne Scope kommen deshalb oft nur lokal oder gar nicht an. Setze daher immer einen Default Scope.
 
 Öffne in der App: **Einstellungen → Experimentelle Einstellungen**
 
