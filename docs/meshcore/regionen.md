@@ -124,7 +124,7 @@ Ein Repeater mitten in Köln braucht `eifel` meist nicht, ein Repeater am Rand d
 
 ### Beispiel: Alle Rheinland-Regionen anlegen
 
-Regionen werden über die CLI des Repeaters konfiguriert (USB, Seriell oder Remote via App). Das Beispiel enthält alle Regionen der Übersicht. Übernimm daraus nur die Blöcke, die zu deinem Standort passen. Die letzten drei Befehle (`region home`, `region default` und `region save`) gehören immer dazu.
+Regionen werden über die CLI des Repeaters konfiguriert (USB, Seriell oder Remote via App). Das Beispiel enthält alle Regionen der Übersicht. Übernimm daraus nur die Blöcke, die zu deinem Standort passen. Die letzten vier Befehle (`region denyf *`, `region home`, `region default` und `region save`) gehören immer dazu.
 
 ```bash
 region put europe
@@ -169,6 +169,9 @@ region allowf niederrhein
 region put drielande
 region allowf drielande
 
+# Flood-Pakete ohne Scope nicht weiterleiten
+region denyf *
+
 region home de-nw
 region default de
 
@@ -179,6 +182,7 @@ region save
 
 - `region put <name>` – Fügt eine Region zur Liste hinzu
 - `region allowf <name>` – Erlaubt Flood-Weiterleitung für diese Region
+- `region denyf *` – Leitet Flood-Pakete ohne Scope nicht mehr weiter. Ohne diesen Befehl transportiert ein neuer Repeater sie weiterhin. Direkt geroutete Pakete sind nicht betroffen
 - `region remove <name>` – Entfernt die Region mit genau diesem Namen (danach `region save` nicht vergessen)
 - `region save` – Speichert die Konfiguration dauerhaft
 - `region default <name>` - gibt den Adverts des Repeaters auch den Scope
