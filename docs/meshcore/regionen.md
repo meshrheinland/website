@@ -145,6 +145,9 @@ region allowf de-west
 region put de-nw
 region allowf de-nw
 
+region put de-rp
+region allowf de-rp
+
 region put rheinland
 region allowf rheinland
 
