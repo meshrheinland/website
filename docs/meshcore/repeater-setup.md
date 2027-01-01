@@ -117,10 +117,10 @@ Klicke nach allen Änderungen auf "Save settings" am unteren Rand.
 
 #### Advert senden
 
-Nach dem Speichern der Einstellungen klicke auf **"Send Advert"**, damit dein Repeater im Netzwerk sichtbar wird.
+Konfiguriere zuerst die [Regionen](regionen.md) und klicke erst danach auf **"Send Advert"** (CLI: `advert`), damit dein Repeater im Netzwerk sichtbar wird. Ohne `region default` wird der Advert ohne Scope gesendet, und viele Repeater leiten ihn dann gar nicht oder nur über wenige Hops weiter.
 
 :::info[Erweiterte Konfiguration]
-Für erweiterte Einstellungen, die über die Web-Oberfläche hinausgehen, steht die [Repeater CLI Reference](https://github.com/meshcore-dev/MeshCore/wiki/Repeater-&-Room-Server-CLI-Reference) zur Verfügung. Hierüber lassen sich z.B. Advert-Intervalle, Bridging oder Region-Management detailliert konfigurieren.
+Für erweiterte Einstellungen, die über die Web-Oberfläche hinausgehen, steht die [Repeater CLI Reference](https://docs.meshcore.io/cli_commands/) zur Verfügung. Hierüber lassen sich z.B. Advert-Intervalle, Bridging oder Region-Management detailliert konfigurieren.
 :::
 
 ## Node-ID-Kollisionen vermeiden
@@ -131,13 +131,29 @@ Mehr dazu und eine Schritt-für-Schritt-Anleitung zum Generieren eines Custom Ke
 
 ## Regionen konfigurieren
 
-:::tip[Wichtiger letzter Schritt]
+:::tip[Wichtiger Schritt]
 Nach der Grundkonfiguration solltest du deinen Repeater mit den passenden Regionen ausstatten. Dies ist für das zukünftige Netzwerk essentiell.
 :::
 
 Regionen begrenzen die Weiterleitung von Nachrichten auf definierte geografische Bereiche und verhindern unkontrolliertes Flooding im Netz. Die vollständige Liste aller verwendeten Regionen findest du auf der [Regionen-Seite](regionen).
 
 **Nächster Schritt:** Lies die Anleitung zur [Regionen-Konfiguration](regionen.md), um deinen Repeater mit den passenden Regionen auszustatten.
+
+## Funktion überprüfen
+
+1. **Einstellungen:** Lies die wichtigsten Werte zurück, z. B. `get radio`, `get tx`, `get dutycycle` und `region list allowed`.
+2. **Uhrzeit:** `clock` zeigt die Zeit in UTC (siehe [Uhrzeit setzen](#uhrzeit-setzen)).
+3. **Nachbarn:** Gib `discover.neighbors` ein, warte bis zu einer Minute und rufe dann `neighbors` auf. Die Liste zeigt Repeater, die deiner direkt gehört hat, auch ältere Einträge. Der zweite Wert ist die Zeit seit dem letzten Empfang in Sekunden.
+4. **Sichtbarkeit:** Sende mit `advert` einen Flood-Advert und suche den Repeater in [CoreScope](https://corescope.meshrheinland.de/#/live). Er erscheint dort erst, wenn ein Observer einen Advert von ihm empfangen hat.
+
+### Uhrzeit setzen
+
+Ohne RTC-Modul oder GPS verliert ein Repeater bei Stromausfall die Uhrzeit, nRF52-Boards (z. B. RAK4631) sogar bei jedem Neustart. Companions, die ihn schon als Kontakt haben, verwerfen seine Adverts, solange deren Zeitstempel nicht neuer ist als der zuletzt gespeicherte.
+
+- **Per Funk:** Melde dich als Admin an und führe `clock sync` aus. Dabei wird die Uhrzeit deines Companions übernommen, sie muss also stimmen.
+- **Seriell:** Gib `time <Unix-Zeit>` ein. Unter Linux und macOS liefert `date +%s` den Wert.
+
+Beide Befehle stellen die Uhr nur vorwärts. Dauerhaft hilft ein RTC-Modul wie das DS3231, auf vielen Boards erkennt die Firmware es automatisch.
 
 ## Häufige Fragen
 
@@ -155,6 +171,6 @@ Ja, wenn du das Admin-Passwort kennst oder deine Companion-Node freigeschaltet w
 
 **Dokumentation:**
 - [MeshCore Settings Guide](https://www.meshcore.ch/settings)
-- [Repeater CLI Reference](https://github.com/meshcore-dev/MeshCore/wiki/Repeater-&-Room-Server-CLI-Reference)
+- [Repeater CLI Reference](https://docs.meshcore.io/cli_commands/)
 - [MeshCore FAQ](https://github.com/meshcore-dev/MeshCore/blob/main/docs/faq.md)
 - [Key Generator GitHub](https://github.com/agessaman/meshcore-web-keygen)

@@ -236,4 +236,4 @@ Als empfohlenes grundlegendes Schema für Deutschland:
 ## Ressourcen
 
 - [MeshCore Wiki DE: Regionen](https://meshcore-de.fyi/meshcore:allgemeines:regions)
-- [Repeater CLI Reference](https://github.com/meshcore-dev/MeshCore/wiki/Repeater-&-Room-Server-CLI-Reference)
+- [Repeater CLI Reference](https://docs.meshcore.io/cli_commands/)
